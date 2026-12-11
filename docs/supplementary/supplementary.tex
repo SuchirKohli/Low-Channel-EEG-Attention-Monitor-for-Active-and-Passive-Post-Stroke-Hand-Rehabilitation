@@ -33,7 +33,7 @@
 
 \begin{document}
 
-\title{Supplementary Material: Low-Channel EEG Attention Monitor for Active and Passive Post-Stroke Hand Rehabilitation}
+\title{Supplementary Material: Low-Channel EEG Attention Monitor for Hand Rehabilitation}
 
 \author{\IEEEauthorblockN{Suchir Kohli, Sean Hong, Risha Na, and Tanishq Agarwal}
 \IEEEauthorblockA{Department of Biomedical Engineering, Johns Hopkins University\\
@@ -41,13 +41,7 @@ Neural and Rehabilitation Engineering}}
 
 \maketitle
 
-\begin{abstract}
-This supplement documents the methods and full results of the public-data validation summarized in the main paper. We describe the three datasets (EEGMAT, $n=36$; PhysioNet EEGMMIDB, $n=105$; Brandl \& Blankertz, $n=16$), preprocessing, the 9-feature attention score with shrinkage LDA, Platt calibration and bootstrap uncertainty, the movement indicator, and the pre-specified validation plan. The calibrated score separated rest from serial subtraction (median held-out AUC 0.74, $p<0.001$) with well-calibrated probabilities (ECE 0.04), and an 8-channel montage preserved movement decoding (0.812 vs.\ 0.836 with 64 channels). Controls showed that EEGMAT rest and task recordings also differ in 30--45~Hz power, and that mild distraction during motor imagery was not detected by band power (AUC 0.51--0.55), ERD, or 8-channel covariance features once stimulus-driven effects were removed. A resampling analysis indicates that eight participants give 93\% power for the prospective $2\times2$ study. All code and result tables are openly available (Section~\ref{sec:code}).
-\end{abstract}
-
-\begin{IEEEkeywords}
-EEG, attention, shrinkage LDA, probability calibration, channel pruning, public datasets, motor imagery
-\end{IEEEkeywords}
+\noindent This supplement gives the full methods and results behind Section~IV (Technical Rigor and Validation) of the main paper, \emph{Low-Channel EEG Attention Monitor for Active and Passive Post-Stroke Hand Rehabilitation}. Sections~\ref{sec:overview}--\ref{sec:design} describe the methods: datasets, preprocessing, the attention score and movement indicator, and the pre-specified validation design. Section~\ref{sec:results} reports the results, and Sections~\ref{sec:aims}--\ref{sec:code} cover the implications for the Specific Aims, limitations, and code availability.
 
 % =============================================================================
 \section{Overview and Analysis Plan}
