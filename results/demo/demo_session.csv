@@ -1,0 +1,721 @@
+t_s,attention_0_100,attention_lo,attention_hi,uncertain,attention_raw,moving,p_move,condition_label,segment,latency_ms,source_attention,source_movement
+0.25,40.838,29.457,52.863,1,41.903,0,0.066,rest,composited,2.362,EEGMAT rest (focused) t=33.0,EEGMMIDB rest t=2.0
+0.5,40.617,29.157,52.843,1,36.78,0,0.152,rest,composited,2.3,EEGMAT rest (focused) t=33.25,EEGMMIDB rest t=2.25
+0.75,40.68,29.219,53.215,1,38.755,0,0.242,rest,composited,2.549,EEGMAT rest (focused) t=33.5,EEGMMIDB rest t=2.5
+1.0,39.696,28.056,52.186,1,34.175,0,0.307,rest,composited,2.01,EEGMAT rest (focused) t=33.74,EEGMMIDB rest t=2.75
+1.25,39.297,27.466,52.016,1,38.599,0,0.284,rest,composited,1.873,EEGMAT rest (focused) t=33.99,EEGMMIDB rest t=3.0
+1.5,37.719,25.707,50.326,1,28.431,0,0.251,rest,composited,1.334,EEGMAT rest (focused) t=34.24,EEGMMIDB rest t=3.25
+1.75,36.81,24.608,49.23,0,31.331,0,0.188,rest,composited,1.508,EEGMAT rest (focused) t=34.49,EEGMMIDB rest t=3.5
+2.0,36.574,24.315,49.162,0,43.742,0,0.168,rest,composited,2.233,EEGMAT rest (focused) t=34.74,EEGMMIDB rest t=3.75
+2.25,37.449,25.282,50.033,1,44.86,0,0.191,rest,composited,2.222,EEGMAT rest (focused) t=34.98,EEGMMIDB rest t=4.0
+2.5,38.967,26.891,51.51,1,55.547,0,0.855,rest,composited,1.439,EEGMAT rest (focused) t=35.23,EEGMMIDB rest t=8.25
+2.75,41.391,29.528,53.917,1,58.903,0,0.839,rest,composited,1.343,EEGMAT rest (focused) t=35.48,EEGMMIDB rest t=8.5
+3.0,43.575,31.697,56.102,1,69.873,0,0.855,rest,composited,1.427,EEGMAT rest (focused) t=35.73,EEGMMIDB rest t=8.75
+3.25,45.807,33.962,58.485,1,68.69,0,0.849,rest,composited,1.422,EEGMAT rest (focused) t=35.98,EEGMMIDB rest t=9.0
+3.5,48.598,36.942,61.237,1,70.275,0,0.845,rest,composited,1.517,EEGMAT rest (focused) t=36.22,EEGMMIDB rest t=9.25
+3.75,49.965,38.229,62.68,1,55.154,0,0.854,rest,composited,1.557,EEGMAT rest (focused) t=36.47,EEGMMIDB rest t=9.5
+4.0,51.352,39.371,64.496,1,50.815,0,0.815,rest,composited,2.535,EEGMAT rest (focused) t=36.72,EEGMMIDB rest t=9.75
+4.25,52.561,40.42,65.715,1,53.115,0,0.846,rest,composited,2.531,EEGMAT rest (focused) t=36.97,EEGMMIDB rest t=10.0
+4.5,54.186,41.977,67.608,1,47.926,0,0.842,rest,composited,1.53,EEGMAT rest (focused) t=37.22,EEGMMIDB rest t=10.25
+4.75,55.435,43.317,69.053,1,46.322,0,0.862,rest,composited,1.328,EEGMAT rest (focused) t=37.46,EEGMMIDB rest t=10.5
+5.0,54.024,41.736,67.596,1,26.813,0,0.911,rest,composited,1.605,EEGMAT rest (focused) t=37.71,EEGMMIDB rest t=10.75
+5.25,52.72,40.24,66.354,1,29.201,0,0.923,rest,composited,1.532,EEGMAT rest (focused) t=37.96,EEGMMIDB rest t=11.0
+5.5,51.272,38.732,65.211,1,38.178,0,0.941,rest,composited,1.354,EEGMAT rest (focused) t=38.21,EEGMMIDB rest t=11.25
+5.75,49.865,37.277,64.094,1,42.02,0,0.949,rest,composited,1.27,EEGMAT rest (focused) t=38.46,EEGMMIDB rest t=11.5
+6.0,47.463,34.728,61.681,1,41.041,0,0.935,rest,composited,1.286,EEGMAT rest (focused) t=38.7,EEGMMIDB rest t=11.75
+6.25,45.231,32.488,59.367,1,41.909,0,0.933,rest,composited,1.63,EEGMAT rest (focused) t=38.95,EEGMMIDB rest t=12.0
+6.5,43.344,30.567,57.413,1,47.629,0,0.921,rest,composited,3.128,EEGMAT rest (focused) t=39.2,EEGMMIDB rest t=12.25
+6.75,44.102,31.447,58.021,1,64.258,0,0.81,rest,composited,2.356,EEGMAT rest (focused) t=39.45,EEGMMIDB rest t=16.5
+7.0,43.877,31.608,57.418,1,48.107,0,0.721,rest,composited,3.413,EEGMAT rest (focused) t=39.7,EEGMMIDB rest t=16.75
+7.25,43.997,32.069,57.1,1,54.563,0,0.656,rest,composited,1.761,EEGMAT rest (focused) t=39.94,EEGMMIDB rest t=17.0
+7.5,43.484,31.882,56.386,1,41.767,0,0.626,rest,composited,1.684,EEGMAT rest (focused) t=40.19,EEGMMIDB rest t=17.25
+7.75,43.182,31.591,56.007,1,42.698,0,0.749,rest,composited,1.603,EEGMAT rest (focused) t=40.44,EEGMMIDB rest t=17.5
+8.0,43.583,32.061,56.191,1,31.624,0,0.846,rest,composited,1.415,EEGMAT rest (focused) t=40.69,EEGMMIDB rest t=17.75
+8.25,43.54,32.175,55.889,1,28.682,0,0.901,rest,composited,2.02,EEGMAT rest (focused) t=40.94,EEGMMIDB rest t=18.0
+8.5,42.069,30.728,54.05,1,20.532,0,0.939,rest,composited,2.974,EEGMAT rest (focused) t=41.18,EEGMMIDB rest t=18.25
+8.75,40.647,29.317,52.252,1,24.952,0,0.947,rest,composited,2.431,EEGMAT rest (focused) t=41.43,EEGMMIDB rest t=18.5
+9.0,38.94,27.771,50.388,1,20.556,0,0.947,rest,composited,2.035,EEGMAT rest (focused) t=41.68,EEGMMIDB rest t=18.75
+9.25,37.81,26.509,49.159,0,28.348,0,0.937,rest,composited,1.394,EEGMAT rest (focused) t=41.93,EEGMMIDB rest t=19.0
+9.5,37.115,25.703,48.657,0,39.292,0,0.894,rest,composited,1.282,EEGMAT rest (focused) t=42.18,EEGMMIDB rest t=19.25
+9.75,35.097,23.52,46.621,0,40.038,0,0.803,rest,composited,1.292,EEGMAT rest (focused) t=42.42,EEGMMIDB rest t=19.5
+10.0,34.387,22.665,45.987,0,39.591,0,0.663,rest,composited,1.402,EEGMAT rest (focused) t=42.67,EEGMMIDB rest t=19.75
+10.25,33.101,21.243,45.097,0,39.127,0,0.449,rest,composited,2.705,EEGMAT rest (focused) t=42.92,EEGMMIDB rest t=20.0
+10.5,33.058,21.072,45.182,0,41.257,0,0.257,rest,composited,2.243,EEGMAT rest (focused) t=43.17,EEGMMIDB rest t=20.25
+10.75,33.773,21.942,45.724,0,51.281,0,0.956,rest,composited,2.36,EEGMAT rest (focused) t=43.42,EEGMMIDB rest t=24.75
+11.0,35.657,23.996,47.728,0,54.232,0,0.946,rest,composited,1.944,EEGMAT rest (focused) t=43.66,EEGMMIDB rest t=25.0
+11.25,38.345,26.642,50.64,1,60.929,0,0.914,rest,composited,1.387,EEGMAT rest (focused) t=43.91,EEGMMIDB rest t=25.25
+11.5,42.218,30.602,54.621,1,67.007,0,0.925,rest,composited,1.481,EEGMAT rest (focused) t=44.16,EEGMMIDB rest t=25.5
+11.75,45.785,34.238,58.531,1,67.765,0,0.933,rest,composited,1.363,EEGMAT rest (focused) t=44.41,EEGMMIDB rest t=25.75
+12.0,49.734,37.935,62.792,1,67.943,0,0.926,rest,composited,1.351,EEGMAT rest (focused) t=44.66,EEGMMIDB rest t=26.0
+12.25,52.845,40.894,66.235,1,65.682,0,0.91,rest,composited,1.342,EEGMAT rest (focused) t=44.9,EEGMMIDB rest t=26.25
+12.5,54.514,42.324,67.844,1,59.32,0,0.882,rest,composited,1.325,EEGMAT rest (focused) t=45.15,EEGMMIDB rest t=26.5
+12.75,55.932,43.567,69.389,1,57.046,0,0.77,rest,composited,1.315,EEGMAT rest (focused) t=45.4,EEGMMIDB rest t=26.75
+13.0,56.703,44.31,70.411,1,48.849,0,0.617,rest,composited,2.209,EEGMAT rest (focused) t=45.65,EEGMMIDB rest t=27.0
+13.25,57.862,45.229,71.754,1,53.033,0,0.471,rest,composited,2.221,EEGMAT rest (focused) t=45.9,EEGMMIDB rest t=27.25
+13.5,58.119,45.402,72.3,1,44.345,0,0.311,rest,composited,2.203,EEGMAT rest (focused) t=46.14,EEGMMIDB rest t=27.5
+13.75,57.864,44.89,72.46,1,48.215,0,0.271,rest,composited,1.921,EEGMAT rest (focused) t=46.39,EEGMMIDB rest t=27.75
+14.0,56.643,43.453,71.603,1,39.583,0,0.309,rest,composited,1.468,EEGMAT rest (focused) t=46.64,EEGMMIDB rest t=28.0
+14.25,54.342,40.946,69.578,1,33.317,0,0.44,rest,composited,1.327,EEGMAT rest (focused) t=46.89,EEGMMIDB rest t=28.25
+14.5,52.104,38.432,67.642,1,40.148,0,0.572,rest,composited,1.266,EEGMAT rest (focused) t=47.14,EEGMMIDB rest t=28.5
+14.75,49.688,35.855,65.322,1,38.776,0,0.903,rest,composited,1.353,EEGMAT rest (focused) t=47.38,EEGMMIDB rest t=33.0
+15.0,47.923,34.244,63.527,1,46.766,0,0.823,rest,composited,1.361,EEGMAT rest (focused) t=47.63,EEGMMIDB rest t=33.25
+15.25,45.781,32.35,61.368,1,39.974,0,0.725,rest,composited,1.964,EEGMAT rest (focused) t=47.88,EEGMMIDB rest t=33.5
+15.5,45.287,32.065,60.86,1,53.389,0,0.657,rest,composited,2.395,EEGMAT rest (focused) t=48.13,EEGMMIDB rest t=33.75
+15.75,46.207,33.316,61.637,1,68.091,0,0.694,rest,composited,1.96,EEGMAT rest (focused) t=48.38,EEGMMIDB rest t=34.0
+16.0,47.511,34.679,62.616,1,64.499,0,0.768,rest,composited,1.362,EEGMAT rest (focused) t=48.62,EEGMMIDB rest t=34.25
+16.25,48.265,35.672,63.093,1,62.078,0,0.883,rest,composited,1.334,EEGMAT rest (focused) t=48.87,EEGMMIDB rest t=34.5
+16.5,49.979,37.303,64.604,1,64.912,0,0.943,rest,composited,1.334,EEGMAT rest (focused) t=49.12,EEGMMIDB rest t=34.75
+16.75,51.366,38.599,65.897,1,64.854,0,0.944,rest,composited,1.34,EEGMAT rest (focused) t=49.37,EEGMMIDB rest t=35.0
+17.0,53.048,40.269,67.633,1,59.772,0,0.93,rest,composited,1.366,EEGMAT rest (focused) t=49.62,EEGMMIDB rest t=35.25
+17.25,55.311,42.694,69.931,1,60.472,0,0.787,rest,composited,1.344,EEGMAT rest (focused) t=49.86,EEGMMIDB rest t=35.5
+17.5,56.862,44.445,71.523,1,58.763,0,0.622,rest,composited,1.572,EEGMAT rest (focused) t=50.11,EEGMMIDB rest t=35.75
+17.75,58.081,45.608,72.701,1,53.401,0,0.437,rest,composited,2.392,EEGMAT rest (focused) t=50.36,EEGMMIDB rest t=36.0
+18.0,57.793,45.273,72.305,1,43.309,0,0.287,rest,composited,2.38,EEGMAT rest (focused) t=50.61,EEGMMIDB rest t=36.25
+18.25,57.748,45.103,71.963,1,39.44,0,0.25,rest,composited,2.114,EEGMAT rest (focused) t=50.86,EEGMMIDB rest t=36.5
+18.5,56.928,44.587,70.97,1,43.551,0,0.261,rest,composited,1.405,EEGMAT rest (focused) t=51.1,EEGMMIDB rest t=36.75
+18.75,53.922,41.551,67.646,1,32.012,0,0.787,rest,composited,1.346,EEGMAT rest (focused) t=51.35,EEGMMIDB rest t=41.0
+19.0,52.073,39.886,65.706,1,42.316,0,0.708,rest,composited,1.425,EEGMAT rest (focused) t=51.6,EEGMMIDB rest t=41.25
+19.25,50.823,38.738,64.222,1,47.069,0,0.577,rest,composited,1.371,EEGMAT rest (focused) t=51.85,EEGMMIDB rest t=41.5
+19.5,50.62,38.68,63.678,1,62.478,0,0.461,rest,composited,1.549,EEGMAT rest (focused) t=52.1,EEGMMIDB rest t=41.75
+19.75,50.139,38.358,62.991,1,59.088,0,0.419,rest,composited,1.957,EEGMAT rest (focused) t=52.34,EEGMMIDB rest t=42.0
+20.0,50.642,38.995,63.084,1,65.803,0,0.559,rest,composited,3.084,EEGMAT rest (focused) t=52.59,EEGMMIDB rest t=42.25
+20.25,51.576,40.129,63.691,1,71.679,0,0.689,rest,composited,2.227,EEGMAT rest (focused) t=52.84,EEGMMIDB rest t=42.5
+20.5,52.305,40.914,64.118,1,67.514,0,0.764,rest,composited,2.285,EEGMAT rest (focused) t=53.09,EEGMMIDB rest t=42.75
+20.75,52.731,41.465,64.426,1,58.515,0,0.641,rest,composited,2.277,EEGMAT rest (focused) t=53.34,EEGMMIDB rest t=43.0
+21.0,53.601,42.513,65.21,1,53.751,0,0.46,rest,composited,2.11,EEGMAT rest (focused) t=53.58,EEGMMIDB rest t=43.25
+21.25,54.244,43.279,65.83,1,47.157,0,0.267,rest,composited,1.939,EEGMAT rest (focused) t=53.83,EEGMMIDB rest t=43.5
+21.5,55.823,44.406,67.59,1,62.492,0,0.108,rest,composited,1.486,EEGMAT rest (focused) t=54.08,EEGMMIDB rest t=43.75
+21.75,57.851,46.195,70.151,1,56.354,0,0.054,rest,composited,1.577,EEGMAT rest (focused) t=54.33,EEGMMIDB rest t=44.0
+22.0,57.27,45.342,69.963,1,35.341,0,0.018,rest,composited,1.368,EEGMAT rest (focused) t=54.58,EEGMMIDB rest t=44.25
+22.25,56.863,44.86,69.808,1,42.185,0,0.043,rest,composited,2.433,EEGMAT rest (focused) t=54.82,EEGMMIDB rest t=44.5
+22.5,54.168,41.954,67.304,1,30.141,0,0.115,rest,composited,2.38,EEGMAT rest (focused) t=55.07,EEGMMIDB rest t=44.75
+22.75,52.945,40.756,66.431,1,44.412,0,0.205,rest,composited,2.096,EEGMAT rest (focused) t=55.32,EEGMMIDB rest t=45.0
+23.0,49.015,36.769,62.378,1,18.639,0,0.87,rest,composited,1.451,EEGMAT rest (focused) t=55.57,EEGMMIDB rest t=49.25
+23.25,45.549,33.12,58.983,1,30.085,0,0.784,rest,composited,1.332,EEGMAT rest (focused) t=55.82,EEGMMIDB rest t=49.5
+23.5,43.654,31.123,57.144,1,44.776,0,0.723,rest,composited,1.393,EEGMAT rest (focused) t=56.06,EEGMMIDB rest t=49.75
+23.75,43.836,31.506,57.05,1,60.701,0,0.642,rest,composited,2.121,EEGMAT rest (focused) t=56.31,EEGMMIDB rest t=50.0
+24.0,44.992,32.766,58.205,1,67.624,0,0.635,rest,composited,2.021,EEGMAT rest (focused) t=56.56,EEGMMIDB rest t=50.25
+24.25,45.807,33.623,58.992,1,56.933,0,0.638,rest,composited,2.197,EEGMAT rest (focused) t=56.81,EEGMMIDB rest t=50.5
+24.5,45.849,34.053,58.773,1,62.992,0,0.665,rest,composited,2.274,EEGMAT rest (focused) t=57.06,EEGMMIDB rest t=50.75
+24.75,46.503,34.964,59.103,1,64.21,0,0.683,rest,composited,2.424,EEGMAT rest (focused) t=57.3,EEGMMIDB rest t=51.0
+25.0,47.949,36.417,60.052,1,52.695,0,0.723,rest,composited,2.305,EEGMAT rest (focused) t=57.55,EEGMMIDB rest t=51.25
+25.25,48.571,37.031,60.354,1,49.645,0,0.747,rest,composited,1.879,EEGMAT rest (focused) t=57.8,EEGMMIDB rest t=51.5
+25.5,50.55,39.159,62.11,1,53.886,0,0.733,rest,composited,1.402,EEGMAT rest (focused) t=58.05,EEGMMIDB rest t=51.75
+25.75,51.771,40.395,62.889,1,59.062,0,0.686,rest,composited,1.32,EEGMAT rest (focused) t=58.3,EEGMMIDB rest t=52.0
+26.0,56.101,44.778,67.393,1,70.603,0,0.503,rest,composited,1.651,EEGMAT rest (focused) t=58.54,EEGMMIDB rest t=52.25
+26.25,58.726,47.454,69.919,1,61.58,0,0.336,rest,composited,1.783,EEGMAT rest (focused) t=58.79,EEGMMIDB rest t=52.5
+26.5,59.876,48.612,71.002,1,58.581,0,0.153,rest,composited,3.549,EEGMAT rest (focused) t=59.04,EEGMMIDB rest t=52.75
+26.75,59.725,48.31,71.112,1,58.884,0,0.063,rest,composited,3.68,EEGMAT rest (focused) t=59.29,EEGMMIDB rest t=53.0
+27.0,59.573,47.891,71.102,1,65.803,0,0.113,rest,composited,2.107,EEGMAT rest (focused) t=59.54,EEGMMIDB rest t=53.25
+27.25,60.74,48.985,72.637,1,70.936,0,0.916,rest,composited,1.416,EEGMAT rest (focused) t=59.78,EEGMMIDB rest t=57.5
+27.5,60.912,48.887,73.094,1,65.064,0,0.927,rest,composited,1.681,EEGMAT rest (focused) t=60.03,EEGMMIDB rest t=57.75
+27.75,61.319,49.309,73.751,1,69.094,0,0.934,rest,composited,1.679,EEGMAT rest (focused) t=60.28,EEGMMIDB rest t=58.0
+28.0,62.77,51.043,75.678,0,70.107,0,0.865,rest,composited,1.78,EEGMAT rest (focused) t=60.53,EEGMMIDB rest t=58.25
+28.25,64.853,53.216,78.147,0,74.636,0,0.818,rest,composited,2.663,EEGMAT rest (focused) t=60.78,EEGMMIDB rest t=58.5
+28.5,65.72,54.265,79.18,0,64.294,0,0.679,rest,composited,2.348,EEGMAT rest (focused) t=61.02,EEGMMIDB rest t=58.75
+28.75,65.317,53.857,78.762,0,54.224,0,0.563,rest,composited,1.738,EEGMAT rest (focused) t=61.27,EEGMMIDB rest t=59.0
+29.0,62.875,51.304,76.398,0,41.297,0,0.47,rest,composited,1.329,EEGMAT rest (focused) t=61.52,EEGMMIDB rest t=59.25
+29.25,59.272,47.421,73.225,1,18.35,0,0.359,rest,composited,1.356,EEGMAT rest (focused) t=61.77,EEGMMIDB rest t=59.5
+29.5,40.838,29.457,52.863,1,41.903,0,0.282,rest,composited,2.362,EEGMAT rest (focused) t=33.0,EEGMMIDB rest t=59.75
+29.75,40.617,29.157,52.843,1,36.78,0,0.17,rest,composited,2.3,EEGMAT rest (focused) t=33.25,EEGMMIDB rest t=60.0
+30.0,40.68,29.219,53.215,1,38.755,0,0.097,rest,composited,2.549,EEGMAT rest (focused) t=33.5,EEGMMIDB rest t=60.25
+30.25,39.696,28.056,52.186,1,34.175,0,0.066,focused exercise,composited,2.01,EEGMAT rest (focused) t=33.74,EEGMMIDB rest t=2.0
+30.5,39.297,27.466,52.016,1,38.599,0,0.152,focused exercise,composited,1.873,EEGMAT rest (focused) t=33.99,EEGMMIDB rest t=2.25
+30.75,37.719,25.707,50.326,1,28.431,0,0.242,focused exercise,composited,1.334,EEGMAT rest (focused) t=34.24,EEGMMIDB rest t=2.5
+31.0,36.81,24.608,49.23,0,31.331,0,0.307,focused exercise,composited,1.508,EEGMAT rest (focused) t=34.49,EEGMMIDB rest t=2.75
+31.25,36.574,24.315,49.162,0,43.742,0,0.284,focused exercise,composited,2.233,EEGMAT rest (focused) t=34.74,EEGMMIDB rest t=3.0
+31.5,37.449,25.282,50.033,1,44.86,0,0.251,focused exercise,composited,2.222,EEGMAT rest (focused) t=34.98,EEGMMIDB rest t=3.25
+31.75,38.967,26.891,51.51,1,55.547,0,0.188,focused exercise,composited,1.439,EEGMAT rest (focused) t=35.23,EEGMMIDB rest t=3.5
+32.0,41.391,29.528,53.917,1,58.903,0,0.168,focused exercise,composited,1.343,EEGMAT rest (focused) t=35.48,EEGMMIDB rest t=3.75
+32.25,43.575,31.697,56.102,1,69.873,0,0.191,focused exercise,composited,1.427,EEGMAT rest (focused) t=35.73,EEGMMIDB rest t=4.0
+32.5,45.807,33.962,58.485,1,68.69,0,0.186,focused exercise,composited,1.422,EEGMAT rest (focused) t=35.98,EEGMMIDB right fist open/close t=4.25
+32.75,48.598,36.942,61.237,1,70.275,0,0.362,focused exercise,composited,1.517,EEGMAT rest (focused) t=36.22,EEGMMIDB right fist open/close t=4.5
+33.0,49.965,38.229,62.68,1,55.154,0,0.496,focused exercise,composited,1.557,EEGMAT rest (focused) t=36.47,EEGMMIDB right fist open/close t=4.75
+33.25,51.352,39.371,64.496,1,50.815,1,0.648,focused exercise,composited,2.535,EEGMAT rest (focused) t=36.72,EEGMMIDB right fist open/close t=5.0
+33.5,52.561,40.42,65.715,1,53.115,1,0.829,focused exercise,composited,2.531,EEGMAT rest (focused) t=36.97,EEGMMIDB right fist open/close t=5.25
+33.75,54.186,41.977,67.608,1,47.926,1,0.857,focused exercise,composited,1.53,EEGMAT rest (focused) t=37.22,EEGMMIDB right fist open/close t=5.5
+34.0,55.435,43.317,69.053,1,46.322,1,0.911,focused exercise,composited,1.328,EEGMAT rest (focused) t=37.46,EEGMMIDB right fist open/close t=5.75
+34.25,54.024,41.736,67.596,1,26.813,1,0.863,focused exercise,composited,1.605,EEGMAT rest (focused) t=37.71,EEGMMIDB right fist open/close t=6.0
+34.5,52.72,40.24,66.354,1,29.201,1,0.82,focused exercise,composited,1.532,EEGMAT rest (focused) t=37.96,EEGMMIDB right fist open/close t=6.25
+34.75,51.272,38.732,65.211,1,38.178,1,0.791,focused exercise,composited,1.354,EEGMAT rest (focused) t=38.21,EEGMMIDB right fist open/close t=6.5
+35.0,49.865,37.277,64.094,1,42.02,1,0.689,focused exercise,composited,1.27,EEGMAT rest (focused) t=38.46,EEGMMIDB right fist open/close t=6.75
+35.25,47.463,34.728,61.681,1,41.041,1,0.708,focused exercise,composited,1.286,EEGMAT rest (focused) t=38.7,EEGMMIDB right fist open/close t=7.0
+35.5,45.231,32.488,59.367,1,41.909,1,0.694,focused exercise,composited,1.63,EEGMAT rest (focused) t=38.95,EEGMMIDB right fist open/close t=7.25
+35.75,43.344,30.567,57.413,1,47.629,1,0.71,focused exercise,composited,3.128,EEGMAT rest (focused) t=39.2,EEGMMIDB right fist open/close t=7.5
+36.0,44.102,31.447,58.021,1,64.258,1,0.789,focused exercise,composited,2.356,EEGMAT rest (focused) t=39.45,EEGMMIDB right fist open/close t=7.75
+36.25,43.877,31.608,57.418,1,48.107,1,0.801,focused exercise,composited,3.413,EEGMAT rest (focused) t=39.7,EEGMMIDB right fist open/close t=8.0
+36.5,43.997,32.069,57.1,1,54.563,1,0.855,focused exercise,composited,1.761,EEGMAT rest (focused) t=39.94,EEGMMIDB rest t=8.25
+36.75,43.484,31.882,56.386,1,41.767,1,0.839,focused exercise,composited,1.684,EEGMAT rest (focused) t=40.19,EEGMMIDB rest t=8.5
+37.0,43.182,31.591,56.007,1,42.698,1,0.855,focused exercise,composited,1.603,EEGMAT rest (focused) t=40.44,EEGMMIDB rest t=8.75
+37.25,43.583,32.061,56.191,1,31.624,1,0.849,focused exercise,composited,1.415,EEGMAT rest (focused) t=40.69,EEGMMIDB rest t=9.0
+37.5,43.54,32.175,55.889,1,28.682,1,0.845,focused exercise,composited,2.02,EEGMAT rest (focused) t=40.94,EEGMMIDB rest t=9.25
+37.75,42.069,30.728,54.05,1,20.532,1,0.854,focused exercise,composited,2.974,EEGMAT rest (focused) t=41.18,EEGMMIDB rest t=9.5
+38.0,40.647,29.317,52.252,1,24.952,1,0.815,focused exercise,composited,2.431,EEGMAT rest (focused) t=41.43,EEGMMIDB rest t=9.75
+38.25,38.94,27.771,50.388,1,20.556,1,0.846,focused exercise,composited,2.035,EEGMAT rest (focused) t=41.68,EEGMMIDB rest t=10.0
+38.5,37.81,26.509,49.159,0,28.348,1,0.842,focused exercise,composited,1.394,EEGMAT rest (focused) t=41.93,EEGMMIDB rest t=10.25
+38.75,37.115,25.703,48.657,0,39.292,1,0.862,focused exercise,composited,1.282,EEGMAT rest (focused) t=42.18,EEGMMIDB rest t=10.5
+39.0,35.097,23.52,46.621,0,40.038,1,0.911,focused exercise,composited,1.292,EEGMAT rest (focused) t=42.42,EEGMMIDB rest t=10.75
+39.25,34.387,22.665,45.987,0,39.591,1,0.923,focused exercise,composited,1.402,EEGMAT rest (focused) t=42.67,EEGMMIDB rest t=11.0
+39.5,33.101,21.243,45.097,0,39.127,1,0.941,focused exercise,composited,2.705,EEGMAT rest (focused) t=42.92,EEGMMIDB rest t=11.25
+39.75,33.058,21.072,45.182,0,41.257,1,0.949,focused exercise,composited,2.243,EEGMAT rest (focused) t=43.17,EEGMMIDB rest t=11.5
+40.0,33.773,21.942,45.724,0,51.281,1,0.935,focused exercise,composited,2.36,EEGMAT rest (focused) t=43.42,EEGMMIDB rest t=11.75
+40.25,35.657,23.996,47.728,0,54.232,1,0.933,focused exercise,composited,1.944,EEGMAT rest (focused) t=43.66,EEGMMIDB rest t=12.0
+40.5,38.345,26.642,50.64,1,60.929,1,0.921,focused exercise,composited,1.387,EEGMAT rest (focused) t=43.91,EEGMMIDB rest t=12.25
+40.75,42.218,30.602,54.621,1,67.007,1,0.92,focused exercise,composited,1.481,EEGMAT rest (focused) t=44.16,EEGMMIDB left fist open/close t=12.5
+41.0,45.785,34.238,58.531,1,67.765,1,0.937,focused exercise,composited,1.363,EEGMAT rest (focused) t=44.41,EEGMMIDB left fist open/close t=12.75
+41.25,49.734,37.935,62.792,1,67.943,1,0.942,focused exercise,composited,1.351,EEGMAT rest (focused) t=44.66,EEGMMIDB left fist open/close t=13.0
+41.5,52.845,40.894,66.235,1,65.682,1,0.965,focused exercise,composited,1.342,EEGMAT rest (focused) t=44.9,EEGMMIDB left fist open/close t=13.25
+41.75,54.514,42.324,67.844,1,59.32,1,0.976,focused exercise,composited,1.325,EEGMAT rest (focused) t=45.15,EEGMMIDB left fist open/close t=13.5
+42.0,55.932,43.567,69.389,1,57.046,1,0.982,focused exercise,composited,1.315,EEGMAT rest (focused) t=45.4,EEGMMIDB left fist open/close t=13.75
+42.25,56.703,44.31,70.411,1,48.849,1,0.99,focused exercise,composited,2.209,EEGMAT rest (focused) t=45.65,EEGMMIDB left fist open/close t=14.0
+42.5,57.862,45.229,71.754,1,53.033,1,0.986,focused exercise,composited,2.221,EEGMAT rest (focused) t=45.9,EEGMMIDB left fist open/close t=14.25
+42.75,58.119,45.402,72.3,1,44.345,1,0.983,focused exercise,composited,2.203,EEGMAT rest (focused) t=46.14,EEGMMIDB left fist open/close t=14.5
+43.0,57.864,44.89,72.46,1,48.215,1,0.943,focused exercise,composited,1.921,EEGMAT rest (focused) t=46.39,EEGMMIDB left fist open/close t=14.75
+43.25,56.643,43.453,71.603,1,39.583,1,0.936,focused exercise,composited,1.468,EEGMAT rest (focused) t=46.64,EEGMMIDB left fist open/close t=15.0
+43.5,54.342,40.946,69.578,1,33.317,1,0.923,focused exercise,composited,1.327,EEGMAT rest (focused) t=46.89,EEGMMIDB left fist open/close t=15.25
+43.75,52.104,38.432,67.642,1,40.148,1,0.918,focused exercise,composited,1.266,EEGMAT rest (focused) t=47.14,EEGMMIDB left fist open/close t=15.5
+44.0,49.688,35.855,65.322,1,38.776,1,0.943,focused exercise,composited,1.353,EEGMAT rest (focused) t=47.38,EEGMMIDB left fist open/close t=15.75
+44.25,47.923,34.244,63.527,1,46.766,1,0.943,focused exercise,composited,1.361,EEGMAT rest (focused) t=47.63,EEGMMIDB left fist open/close t=16.0
+44.5,45.781,32.35,61.368,1,39.974,1,0.945,focused exercise,composited,1.964,EEGMAT rest (focused) t=47.88,EEGMMIDB left fist open/close t=16.25
+44.75,45.287,32.065,60.86,1,53.389,1,0.81,focused exercise,composited,2.395,EEGMAT rest (focused) t=48.13,EEGMMIDB rest t=16.5
+45.0,46.207,33.316,61.637,1,68.091,1,0.721,focused exercise,composited,1.96,EEGMAT rest (focused) t=48.38,EEGMMIDB rest t=16.75
+45.25,47.511,34.679,62.616,1,64.499,1,0.656,focused exercise,composited,1.362,EEGMAT rest (focused) t=48.62,EEGMMIDB rest t=17.0
+45.5,48.265,35.672,63.093,1,62.078,1,0.626,focused exercise,composited,1.334,EEGMAT rest (focused) t=48.87,EEGMMIDB rest t=17.25
+45.75,49.979,37.303,64.604,1,64.912,1,0.749,focused exercise,composited,1.334,EEGMAT rest (focused) t=49.12,EEGMMIDB rest t=17.5
+46.0,51.366,38.599,65.897,1,64.854,1,0.846,focused exercise,composited,1.34,EEGMAT rest (focused) t=49.37,EEGMMIDB rest t=17.75
+46.25,53.048,40.269,67.633,1,59.772,1,0.901,focused exercise,composited,1.366,EEGMAT rest (focused) t=49.62,EEGMMIDB rest t=18.0
+46.5,55.311,42.694,69.931,1,60.472,1,0.939,focused exercise,composited,1.344,EEGMAT rest (focused) t=49.86,EEGMMIDB rest t=18.25
+46.75,56.862,44.445,71.523,1,58.763,1,0.947,focused exercise,composited,1.572,EEGMAT rest (focused) t=50.11,EEGMMIDB rest t=18.5
+47.0,58.081,45.608,72.701,1,53.401,1,0.947,focused exercise,composited,2.392,EEGMAT rest (focused) t=50.36,EEGMMIDB rest t=18.75
+47.25,57.793,45.273,72.305,1,43.309,1,0.937,focused exercise,composited,2.38,EEGMAT rest (focused) t=50.61,EEGMMIDB rest t=19.0
+47.5,57.748,45.103,71.963,1,39.44,1,0.894,focused exercise,composited,2.114,EEGMAT rest (focused) t=50.86,EEGMMIDB rest t=19.25
+47.75,56.928,44.587,70.97,1,43.551,1,0.803,focused exercise,composited,1.405,EEGMAT rest (focused) t=51.1,EEGMMIDB rest t=19.5
+48.0,53.922,41.551,67.646,1,32.012,1,0.663,focused exercise,composited,1.346,EEGMAT rest (focused) t=51.35,EEGMMIDB rest t=19.75
+48.25,52.073,39.886,65.706,1,42.316,0,0.449,focused exercise,composited,1.425,EEGMAT rest (focused) t=51.6,EEGMMIDB rest t=20.0
+48.5,50.823,38.738,64.222,1,47.069,0,0.257,focused exercise,composited,1.371,EEGMAT rest (focused) t=51.85,EEGMMIDB rest t=20.25
+48.75,50.62,38.68,63.678,1,62.478,0,0.131,focused exercise,composited,1.549,EEGMAT rest (focused) t=52.1,EEGMMIDB left fist open/close t=20.5
+49.0,50.139,38.358,62.991,1,59.088,0,0.055,focused exercise,composited,1.957,EEGMAT rest (focused) t=52.34,EEGMMIDB left fist open/close t=20.75
+49.25,50.642,38.995,63.084,1,65.803,0,0.082,focused exercise,composited,3.084,EEGMAT rest (focused) t=52.59,EEGMMIDB left fist open/close t=21.0
+49.5,51.576,40.129,63.691,1,71.679,0,0.158,focused exercise,composited,2.227,EEGMAT rest (focused) t=52.84,EEGMMIDB left fist open/close t=21.25
+49.75,52.305,40.914,64.118,1,67.514,0,0.286,focused exercise,composited,2.285,EEGMAT rest (focused) t=53.09,EEGMMIDB left fist open/close t=21.5
+50.0,52.731,41.465,64.426,1,58.515,0,0.485,focused exercise,composited,2.277,EEGMAT rest (focused) t=53.34,EEGMMIDB left fist open/close t=21.75
+50.25,53.601,42.513,65.21,1,53.751,1,0.667,focused exercise,composited,2.11,EEGMAT rest (focused) t=53.58,EEGMMIDB left fist open/close t=22.0
+50.5,54.244,43.279,65.83,1,47.157,1,0.804,focused exercise,composited,1.939,EEGMAT rest (focused) t=53.83,EEGMMIDB left fist open/close t=22.25
+50.75,55.823,44.406,67.59,1,62.492,1,0.864,focused exercise,composited,1.486,EEGMAT rest (focused) t=54.08,EEGMMIDB left fist open/close t=22.5
+51.0,57.851,46.195,70.151,1,56.354,1,0.855,focused exercise,composited,1.577,EEGMAT rest (focused) t=54.33,EEGMMIDB left fist open/close t=22.75
+51.25,57.27,45.342,69.963,1,35.341,1,0.885,focused exercise,composited,1.368,EEGMAT rest (focused) t=54.58,EEGMMIDB left fist open/close t=23.0
+51.5,56.863,44.86,69.808,1,42.185,1,0.91,focused exercise,composited,2.433,EEGMAT rest (focused) t=54.82,EEGMMIDB left fist open/close t=23.25
+51.75,54.168,41.954,67.304,1,30.141,1,0.947,focused exercise,composited,2.38,EEGMAT rest (focused) t=55.07,EEGMMIDB left fist open/close t=23.5
+52.0,52.945,40.756,66.431,1,44.412,1,0.981,focused exercise,composited,2.096,EEGMAT rest (focused) t=55.32,EEGMMIDB left fist open/close t=23.75
+52.25,49.015,36.769,62.378,1,18.639,1,0.983,focused exercise,composited,1.451,EEGMAT rest (focused) t=55.57,EEGMMIDB left fist open/close t=24.0
+52.5,45.549,33.12,58.983,1,30.085,1,0.985,focused exercise,composited,1.332,EEGMAT rest (focused) t=55.82,EEGMMIDB left fist open/close t=24.25
+52.75,43.654,31.123,57.144,1,44.776,1,0.973,focused exercise,composited,1.393,EEGMAT rest (focused) t=56.06,EEGMMIDB left fist open/close t=24.5
+53.0,43.836,31.506,57.05,1,60.701,1,0.956,focused exercise,composited,2.121,EEGMAT rest (focused) t=56.31,EEGMMIDB rest t=24.75
+53.25,44.992,32.766,58.205,1,67.624,1,0.946,focused exercise,composited,2.021,EEGMAT rest (focused) t=56.56,EEGMMIDB rest t=25.0
+53.5,45.807,33.623,58.992,1,56.933,1,0.914,focused exercise,composited,2.197,EEGMAT rest (focused) t=56.81,EEGMMIDB rest t=25.25
+53.75,45.849,34.053,58.773,1,62.992,1,0.925,focused exercise,composited,2.274,EEGMAT rest (focused) t=57.06,EEGMMIDB rest t=25.5
+54.0,46.503,34.964,59.103,1,64.21,1,0.933,focused exercise,composited,2.424,EEGMAT rest (focused) t=57.3,EEGMMIDB rest t=25.75
+54.25,47.949,36.417,60.052,1,52.695,1,0.926,focused exercise,composited,2.305,EEGMAT rest (focused) t=57.55,EEGMMIDB rest t=26.0
+54.5,48.571,37.031,60.354,1,49.645,1,0.91,focused exercise,composited,1.879,EEGMAT rest (focused) t=57.8,EEGMMIDB rest t=26.25
+54.75,50.55,39.159,62.11,1,53.886,1,0.882,focused exercise,composited,1.402,EEGMAT rest (focused) t=58.05,EEGMMIDB rest t=26.5
+55.0,51.771,40.395,62.889,1,59.062,1,0.77,focused exercise,composited,1.32,EEGMAT rest (focused) t=58.3,EEGMMIDB rest t=26.75
+55.25,56.101,44.778,67.393,1,70.603,1,0.617,focused exercise,composited,1.651,EEGMAT rest (focused) t=58.54,EEGMMIDB rest t=27.0
+55.5,58.726,47.454,69.919,1,61.58,0,0.471,focused exercise,composited,1.783,EEGMAT rest (focused) t=58.79,EEGMMIDB rest t=27.25
+55.75,59.876,48.612,71.002,1,58.581,0,0.311,focused exercise,composited,3.549,EEGMAT rest (focused) t=59.04,EEGMMIDB rest t=27.5
+56.0,59.725,48.31,71.112,1,58.884,0,0.271,focused exercise,composited,3.68,EEGMAT rest (focused) t=59.29,EEGMMIDB rest t=27.75
+56.25,59.573,47.891,71.102,1,65.803,0,0.309,focused exercise,composited,2.107,EEGMAT rest (focused) t=59.54,EEGMMIDB rest t=28.0
+56.5,60.74,48.985,72.637,1,70.936,0,0.44,focused exercise,composited,1.416,EEGMAT rest (focused) t=59.78,EEGMMIDB rest t=28.25
+56.75,60.912,48.887,73.094,1,65.064,1,0.572,focused exercise,composited,1.681,EEGMAT rest (focused) t=60.03,EEGMMIDB rest t=28.5
+57.0,61.319,49.309,73.751,1,69.094,1,0.689,focused exercise,composited,1.679,EEGMAT rest (focused) t=60.28,EEGMMIDB right fist open/close t=28.75
+57.25,62.77,51.043,75.678,0,70.107,1,0.748,focused exercise,composited,1.78,EEGMAT rest (focused) t=60.53,EEGMMIDB right fist open/close t=29.0
+57.5,64.853,53.216,78.147,0,74.636,1,0.677,focused exercise,composited,2.663,EEGMAT rest (focused) t=60.78,EEGMMIDB right fist open/close t=29.25
+57.75,65.72,54.265,79.18,0,64.294,1,0.555,focused exercise,composited,2.348,EEGMAT rest (focused) t=61.02,EEGMMIDB right fist open/close t=29.5
+58.0,65.317,53.857,78.762,0,54.224,0,0.419,focused exercise,composited,1.738,EEGMAT rest (focused) t=61.27,EEGMMIDB right fist open/close t=29.75
+58.25,62.875,51.304,76.398,0,41.297,0,0.398,focused exercise,composited,1.329,EEGMAT rest (focused) t=61.52,EEGMMIDB right fist open/close t=30.0
+58.5,59.272,47.421,73.225,1,18.35,0,0.423,focused exercise,composited,1.356,EEGMAT rest (focused) t=61.77,EEGMMIDB right fist open/close t=30.25
+58.75,40.838,29.457,52.863,1,41.903,1,0.581,focused exercise,composited,2.362,EEGMAT rest (focused) t=33.0,EEGMMIDB right fist open/close t=30.5
+59.0,40.617,29.157,52.843,1,36.78,1,0.737,focused exercise,composited,2.3,EEGMAT rest (focused) t=33.25,EEGMMIDB right fist open/close t=30.75
+59.25,40.68,29.219,53.215,1,38.755,1,0.802,focused exercise,composited,2.549,EEGMAT rest (focused) t=33.5,EEGMMIDB right fist open/close t=31.0
+59.5,39.696,28.056,52.186,1,34.175,1,0.874,focused exercise,composited,2.01,EEGMAT rest (focused) t=33.74,EEGMMIDB right fist open/close t=31.25
+59.75,39.297,27.466,52.016,1,38.599,1,0.825,focused exercise,composited,1.873,EEGMAT rest (focused) t=33.99,EEGMMIDB right fist open/close t=31.5
+60.0,37.719,25.707,50.326,1,28.431,1,0.842,focused exercise,composited,1.334,EEGMAT rest (focused) t=34.24,EEGMMIDB right fist open/close t=31.75
+60.25,36.81,24.608,49.23,0,31.331,1,0.856,focused exercise,composited,1.508,EEGMAT rest (focused) t=34.49,EEGMMIDB right fist open/close t=32.0
+60.5,36.574,24.315,49.162,0,43.742,1,0.888,focused exercise,composited,2.233,EEGMAT rest (focused) t=34.74,EEGMMIDB right fist open/close t=32.25
+60.75,37.449,25.282,50.033,1,44.86,1,0.943,focused exercise,composited,2.222,EEGMAT rest (focused) t=34.98,EEGMMIDB right fist open/close t=32.5
+61.0,38.967,26.891,51.51,1,55.547,1,0.94,focused exercise,composited,1.439,EEGMAT rest (focused) t=35.23,EEGMMIDB right fist open/close t=32.75
+61.25,41.391,29.528,53.917,1,58.903,1,0.903,focused exercise,composited,1.343,EEGMAT rest (focused) t=35.48,EEGMMIDB rest t=33.0
+61.5,43.575,31.697,56.102,1,69.873,1,0.823,focused exercise,composited,1.427,EEGMAT rest (focused) t=35.73,EEGMMIDB rest t=33.25
+61.75,45.807,33.962,58.485,1,68.69,1,0.725,focused exercise,composited,1.422,EEGMAT rest (focused) t=35.98,EEGMMIDB rest t=33.5
+62.0,48.598,36.942,61.237,1,70.275,1,0.657,focused exercise,composited,1.517,EEGMAT rest (focused) t=36.22,EEGMMIDB rest t=33.75
+62.25,49.965,38.229,62.68,1,55.154,1,0.694,focused exercise,composited,1.557,EEGMAT rest (focused) t=36.47,EEGMMIDB rest t=34.0
+62.5,51.352,39.371,64.496,1,50.815,1,0.768,focused exercise,composited,2.535,EEGMAT rest (focused) t=36.72,EEGMMIDB rest t=34.25
+62.75,52.561,40.42,65.715,1,53.115,1,0.883,focused exercise,composited,2.531,EEGMAT rest (focused) t=36.97,EEGMMIDB rest t=34.5
+63.0,54.186,41.977,67.608,1,47.926,1,0.943,focused exercise,composited,1.53,EEGMAT rest (focused) t=37.22,EEGMMIDB rest t=34.75
+63.25,55.435,43.317,69.053,1,46.322,1,0.944,focused exercise,composited,1.328,EEGMAT rest (focused) t=37.46,EEGMMIDB rest t=35.0
+63.5,54.024,41.736,67.596,1,26.813,1,0.93,focused exercise,composited,1.605,EEGMAT rest (focused) t=37.71,EEGMMIDB rest t=35.25
+63.75,52.72,40.24,66.354,1,29.201,1,0.787,focused exercise,composited,1.532,EEGMAT rest (focused) t=37.96,EEGMMIDB rest t=35.5
+64.0,51.272,38.732,65.211,1,38.178,1,0.622,focused exercise,composited,1.354,EEGMAT rest (focused) t=38.21,EEGMMIDB rest t=35.75
+64.25,49.865,37.277,64.094,1,42.02,0,0.437,focused exercise,composited,1.27,EEGMAT rest (focused) t=38.46,EEGMMIDB rest t=36.0
+64.5,47.463,34.728,61.681,1,41.041,0,0.287,focused exercise,composited,1.286,EEGMAT rest (focused) t=38.7,EEGMMIDB rest t=36.25
+64.75,45.231,32.488,59.367,1,41.909,0,0.25,focused exercise,composited,1.63,EEGMAT rest (focused) t=38.95,EEGMMIDB rest t=36.5
+65.0,43.344,30.567,57.413,1,47.629,0,0.261,focused exercise,composited,3.128,EEGMAT rest (focused) t=39.2,EEGMMIDB rest t=36.75
+65.25,44.102,31.447,58.021,1,64.258,0,0.249,focused exercise,composited,2.356,EEGMAT rest (focused) t=39.45,EEGMMIDB left fist open/close t=37.0
+65.5,43.877,31.608,57.418,1,48.107,0,0.203,focused exercise,composited,3.413,EEGMAT rest (focused) t=39.7,EEGMMIDB left fist open/close t=37.25
+65.75,43.997,32.069,57.1,1,54.563,0,0.178,focused exercise,composited,1.761,EEGMAT rest (focused) t=39.94,EEGMMIDB left fist open/close t=37.5
+66.0,43.484,31.882,56.386,1,41.767,0,0.226,focused exercise,composited,1.684,EEGMAT rest (focused) t=40.19,EEGMMIDB left fist open/close t=37.75
+66.25,43.182,31.591,56.007,1,42.698,0,0.375,focused exercise,composited,1.603,EEGMAT rest (focused) t=40.44,EEGMMIDB left fist open/close t=38.0
+66.5,43.583,32.061,56.191,1,31.624,1,0.544,focused exercise,composited,1.415,EEGMAT rest (focused) t=40.69,EEGMMIDB left fist open/close t=38.25
+66.75,43.54,32.175,55.889,1,28.682,1,0.694,focused exercise,composited,2.02,EEGMAT rest (focused) t=40.94,EEGMMIDB left fist open/close t=38.5
+67.0,42.069,30.728,54.05,1,20.532,1,0.749,focused exercise,composited,2.974,EEGMAT rest (focused) t=41.18,EEGMMIDB left fist open/close t=38.75
+67.25,40.647,29.317,52.252,1,24.952,1,0.77,focused exercise,composited,2.431,EEGMAT rest (focused) t=41.43,EEGMMIDB left fist open/close t=39.0
+67.5,38.94,27.771,50.388,1,20.556,1,0.602,focused exercise,composited,2.035,EEGMAT rest (focused) t=41.68,EEGMMIDB left fist open/close t=39.25
+67.75,37.81,26.509,49.159,0,28.348,0,0.439,focused exercise,composited,1.394,EEGMAT rest (focused) t=41.93,EEGMMIDB left fist open/close t=39.5
+68.0,37.115,25.703,48.657,0,39.292,0,0.397,focused exercise,composited,1.282,EEGMAT rest (focused) t=42.18,EEGMMIDB left fist open/close t=39.75
+68.25,35.097,23.52,46.621,0,40.038,0,0.404,focused exercise,composited,1.292,EEGMAT rest (focused) t=42.42,EEGMMIDB left fist open/close t=40.0
+68.5,34.387,22.665,45.987,0,39.591,1,0.541,focused exercise,composited,1.402,EEGMAT rest (focused) t=42.67,EEGMMIDB left fist open/close t=40.25
+68.75,33.101,21.243,45.097,0,39.127,1,0.714,focused exercise,composited,2.705,EEGMAT rest (focused) t=42.92,EEGMMIDB left fist open/close t=40.5
+69.0,33.058,21.072,45.182,0,41.257,1,0.778,focused exercise,composited,2.243,EEGMAT rest (focused) t=43.17,EEGMMIDB left fist open/close t=40.75
+69.25,33.773,21.942,45.724,0,51.281,1,0.787,focused exercise,composited,2.36,EEGMAT rest (focused) t=43.42,EEGMMIDB rest t=41.0
+69.5,35.657,23.996,47.728,0,54.232,1,0.708,focused exercise,composited,1.944,EEGMAT rest (focused) t=43.66,EEGMMIDB rest t=41.25
+69.75,38.345,26.642,50.64,1,60.929,1,0.577,focused exercise,composited,1.387,EEGMAT rest (focused) t=43.91,EEGMMIDB rest t=41.5
+70.0,42.218,30.602,54.621,1,67.007,0,0.461,focused exercise,composited,1.481,EEGMAT rest (focused) t=44.16,EEGMMIDB rest t=41.75
+70.25,45.785,34.238,58.531,1,67.765,0,0.419,focused exercise,composited,1.363,EEGMAT rest (focused) t=44.41,EEGMMIDB rest t=42.0
+70.5,49.734,37.935,62.792,1,67.943,1,0.559,focused exercise,composited,1.351,EEGMAT rest (focused) t=44.66,EEGMMIDB rest t=42.25
+70.75,52.845,40.894,66.235,1,65.682,1,0.689,focused exercise,composited,1.342,EEGMAT rest (focused) t=44.9,EEGMMIDB rest t=42.5
+71.0,54.514,42.324,67.844,1,59.32,1,0.764,focused exercise,composited,1.325,EEGMAT rest (focused) t=45.15,EEGMMIDB rest t=42.75
+71.25,55.932,43.567,69.389,1,57.046,1,0.641,focused exercise,composited,1.315,EEGMAT rest (focused) t=45.4,EEGMMIDB rest t=43.0
+71.5,56.703,44.31,70.411,1,48.849,0,0.46,focused exercise,composited,2.209,EEGMAT rest (focused) t=45.65,EEGMMIDB rest t=43.25
+71.75,57.862,45.229,71.754,1,53.033,0,0.267,focused exercise,composited,2.221,EEGMAT rest (focused) t=45.9,EEGMMIDB rest t=43.5
+72.0,58.119,45.402,72.3,1,44.345,0,0.108,focused exercise,composited,2.203,EEGMAT rest (focused) t=46.14,EEGMMIDB rest t=43.75
+72.25,57.864,44.89,72.46,1,48.215,0,0.054,focused exercise,composited,1.921,EEGMAT rest (focused) t=46.39,EEGMMIDB rest t=44.0
+72.5,56.643,43.453,71.603,1,39.583,0,0.018,focused exercise,composited,1.468,EEGMAT rest (focused) t=46.64,EEGMMIDB rest t=44.25
+72.75,54.342,40.946,69.578,1,33.317,0,0.043,focused exercise,composited,1.327,EEGMAT rest (focused) t=46.89,EEGMMIDB rest t=44.5
+73.0,52.104,38.432,67.642,1,40.148,0,0.115,focused exercise,composited,1.266,EEGMAT rest (focused) t=47.14,EEGMMIDB rest t=44.75
+73.25,49.688,35.855,65.322,1,38.776,0,0.205,focused exercise,composited,1.353,EEGMAT rest (focused) t=47.38,EEGMMIDB rest t=45.0
+73.5,47.923,34.244,63.527,1,46.766,0,0.345,focused exercise,composited,1.361,EEGMAT rest (focused) t=47.63,EEGMMIDB right fist open/close t=45.25
+73.75,45.781,32.35,61.368,1,39.974,0,0.427,focused exercise,composited,1.964,EEGMAT rest (focused) t=47.88,EEGMMIDB right fist open/close t=45.5
+74.0,45.287,32.065,60.86,1,53.389,0,0.442,focused exercise,composited,2.395,EEGMAT rest (focused) t=48.13,EEGMMIDB right fist open/close t=45.75
+74.25,46.207,33.316,61.637,1,68.091,0,0.452,focused exercise,composited,1.96,EEGMAT rest (focused) t=48.38,EEGMMIDB right fist open/close t=46.0
+74.5,47.511,34.679,62.616,1,64.499,0,0.458,focused exercise,composited,1.362,EEGMAT rest (focused) t=48.62,EEGMMIDB right fist open/close t=46.25
+74.75,48.265,35.672,63.093,1,62.078,1,0.561,focused exercise,composited,1.334,EEGMAT rest (focused) t=48.87,EEGMMIDB right fist open/close t=46.5
+75.0,49.979,37.303,64.604,1,64.912,1,0.669,focused exercise,composited,1.334,EEGMAT rest (focused) t=49.12,EEGMMIDB right fist open/close t=46.75
+75.25,51.366,38.599,65.897,1,64.854,1,0.802,focused exercise,composited,1.34,EEGMAT rest (focused) t=49.37,EEGMMIDB right fist open/close t=47.0
+75.5,53.048,40.269,67.633,1,59.772,1,0.876,focused exercise,composited,1.366,EEGMAT rest (focused) t=49.62,EEGMMIDB right fist open/close t=47.25
+75.75,55.311,42.694,69.931,1,60.472,1,0.905,focused exercise,composited,1.344,EEGMAT rest (focused) t=49.86,EEGMMIDB right fist open/close t=47.5
+76.0,56.862,44.445,71.523,1,58.763,1,0.954,focused exercise,composited,1.572,EEGMAT rest (focused) t=50.11,EEGMMIDB right fist open/close t=47.75
+76.25,58.081,45.608,72.701,1,53.401,1,0.966,focused exercise,composited,2.392,EEGMAT rest (focused) t=50.36,EEGMMIDB right fist open/close t=48.0
+76.5,57.793,45.273,72.305,1,43.309,1,0.979,focused exercise,composited,2.38,EEGMAT rest (focused) t=50.61,EEGMMIDB right fist open/close t=48.25
+76.75,57.748,45.103,71.963,1,39.44,1,0.978,focused exercise,composited,2.114,EEGMAT rest (focused) t=50.86,EEGMMIDB right fist open/close t=48.5
+77.0,56.928,44.587,70.97,1,43.551,1,0.976,focused exercise,composited,1.405,EEGMAT rest (focused) t=51.1,EEGMMIDB right fist open/close t=48.75
+77.25,53.922,41.551,67.646,1,32.012,1,0.953,focused exercise,composited,1.346,EEGMAT rest (focused) t=51.35,EEGMMIDB right fist open/close t=49.0
+77.5,52.073,39.886,65.706,1,42.316,1,0.87,focused exercise,composited,1.425,EEGMAT rest (focused) t=51.6,EEGMMIDB rest t=49.25
+77.75,50.823,38.738,64.222,1,47.069,1,0.784,focused exercise,composited,1.371,EEGMAT rest (focused) t=51.85,EEGMMIDB rest t=49.5
+78.0,50.62,38.68,63.678,1,62.478,1,0.723,focused exercise,composited,1.549,EEGMAT rest (focused) t=52.1,EEGMMIDB rest t=49.75
+78.25,50.139,38.358,62.991,1,59.088,1,0.642,focused exercise,composited,1.957,EEGMAT rest (focused) t=52.34,EEGMMIDB rest t=50.0
+78.5,50.642,38.995,63.084,1,65.803,1,0.635,focused exercise,composited,3.084,EEGMAT rest (focused) t=52.59,EEGMMIDB rest t=50.25
+78.75,51.576,40.129,63.691,1,71.679,1,0.638,focused exercise,composited,2.227,EEGMAT rest (focused) t=52.84,EEGMMIDB rest t=50.5
+79.0,52.305,40.914,64.118,1,67.514,1,0.665,focused exercise,composited,2.285,EEGMAT rest (focused) t=53.09,EEGMMIDB rest t=50.75
+79.25,52.731,41.465,64.426,1,58.515,1,0.683,focused exercise,composited,2.277,EEGMAT rest (focused) t=53.34,EEGMMIDB rest t=51.0
+79.5,53.601,42.513,65.21,1,53.751,1,0.723,focused exercise,composited,2.11,EEGMAT rest (focused) t=53.58,EEGMMIDB rest t=51.25
+79.75,54.244,43.279,65.83,1,47.157,1,0.747,focused exercise,composited,1.939,EEGMAT rest (focused) t=53.83,EEGMMIDB rest t=51.5
+80.0,55.823,44.406,67.59,1,62.492,1,0.733,focused exercise,composited,1.486,EEGMAT rest (focused) t=54.08,EEGMMIDB rest t=51.75
+80.25,57.851,46.195,70.151,1,56.354,1,0.686,focused exercise,composited,1.577,EEGMAT rest (focused) t=54.33,EEGMMIDB rest t=52.0
+80.5,57.27,45.342,69.963,1,35.341,1,0.503,focused exercise,composited,1.368,EEGMAT rest (focused) t=54.58,EEGMMIDB rest t=52.25
+80.75,56.863,44.86,69.808,1,42.185,0,0.336,focused exercise,composited,2.433,EEGMAT rest (focused) t=54.82,EEGMMIDB rest t=52.5
+81.0,54.168,41.954,67.304,1,30.141,0,0.153,focused exercise,composited,2.38,EEGMAT rest (focused) t=55.07,EEGMMIDB rest t=52.75
+81.25,52.945,40.756,66.431,1,44.412,0,0.063,focused exercise,composited,2.096,EEGMAT rest (focused) t=55.32,EEGMMIDB rest t=53.0
+81.5,49.015,36.769,62.378,1,18.639,0,0.113,focused exercise,composited,1.451,EEGMAT rest (focused) t=55.57,EEGMMIDB rest t=53.25
+81.75,45.549,33.12,58.983,1,30.085,0,0.285,focused exercise,composited,1.332,EEGMAT rest (focused) t=55.82,EEGMMIDB left fist open/close t=53.5
+82.0,43.654,31.123,57.144,1,44.776,0,0.382,focused exercise,composited,1.393,EEGMAT rest (focused) t=56.06,EEGMMIDB left fist open/close t=53.75
+82.25,43.836,31.506,57.05,1,60.701,1,0.566,focused exercise,composited,2.121,EEGMAT rest (focused) t=56.31,EEGMMIDB left fist open/close t=54.0
+82.5,44.992,32.766,58.205,1,67.624,1,0.634,focused exercise,composited,2.021,EEGMAT rest (focused) t=56.56,EEGMMIDB left fist open/close t=54.25
+82.75,45.807,33.623,58.992,1,56.933,1,0.655,focused exercise,composited,2.197,EEGMAT rest (focused) t=56.81,EEGMMIDB left fist open/close t=54.5
+83.0,45.849,34.053,58.773,1,62.992,1,0.685,focused exercise,composited,2.274,EEGMAT rest (focused) t=57.06,EEGMMIDB left fist open/close t=54.75
+83.25,46.503,34.964,59.103,1,64.21,1,0.689,focused exercise,composited,2.424,EEGMAT rest (focused) t=57.3,EEGMMIDB left fist open/close t=55.0
+83.5,47.949,36.417,60.052,1,52.695,1,0.763,focused exercise,composited,2.305,EEGMAT rest (focused) t=57.55,EEGMMIDB left fist open/close t=55.25
+83.75,48.571,37.031,60.354,1,49.645,1,0.759,focused exercise,composited,1.879,EEGMAT rest (focused) t=57.8,EEGMMIDB left fist open/close t=55.5
+84.0,50.55,39.159,62.11,1,53.886,1,0.791,focused exercise,composited,1.402,EEGMAT rest (focused) t=58.05,EEGMMIDB left fist open/close t=55.75
+84.25,51.771,40.395,62.889,1,59.062,1,0.656,focused exercise,composited,1.32,EEGMAT rest (focused) t=58.3,EEGMMIDB left fist open/close t=56.0
+84.5,56.101,44.778,67.393,1,70.603,1,0.508,focused exercise,composited,1.651,EEGMAT rest (focused) t=58.54,EEGMMIDB left fist open/close t=56.25
+84.75,58.726,47.454,69.919,1,61.58,0,0.353,focused exercise,composited,1.783,EEGMAT rest (focused) t=58.79,EEGMMIDB left fist open/close t=56.5
+85.0,59.876,48.612,71.002,1,58.581,0,0.407,focused exercise,composited,3.549,EEGMAT rest (focused) t=59.04,EEGMMIDB left fist open/close t=56.75
+85.25,59.725,48.31,71.112,1,58.884,1,0.556,focused exercise,composited,3.68,EEGMAT rest (focused) t=59.29,EEGMMIDB left fist open/close t=57.0
+85.5,59.573,47.891,71.102,1,65.803,1,0.737,focused exercise,composited,2.107,EEGMAT rest (focused) t=59.54,EEGMMIDB left fist open/close t=57.25
+85.75,60.74,48.985,72.637,1,70.936,1,0.916,focused exercise,composited,1.416,EEGMAT rest (focused) t=59.78,EEGMMIDB rest t=57.5
+86.0,60.912,48.887,73.094,1,65.064,1,0.927,focused exercise,composited,1.681,EEGMAT rest (focused) t=60.03,EEGMMIDB rest t=57.75
+86.25,61.319,49.309,73.751,1,69.094,1,0.934,focused exercise,composited,1.679,EEGMAT rest (focused) t=60.28,EEGMMIDB rest t=58.0
+86.5,62.77,51.043,75.678,0,70.107,1,0.865,focused exercise,composited,1.78,EEGMAT rest (focused) t=60.53,EEGMMIDB rest t=58.25
+86.75,64.853,53.216,78.147,0,74.636,1,0.818,focused exercise,composited,2.663,EEGMAT rest (focused) t=60.78,EEGMMIDB rest t=58.5
+87.0,65.72,54.265,79.18,0,64.294,1,0.679,focused exercise,composited,2.348,EEGMAT rest (focused) t=61.02,EEGMMIDB rest t=58.75
+87.25,65.317,53.857,78.762,0,54.224,1,0.563,focused exercise,composited,1.738,EEGMAT rest (focused) t=61.27,EEGMMIDB rest t=59.0
+87.5,62.875,51.304,76.398,0,41.297,0,0.47,focused exercise,composited,1.329,EEGMAT rest (focused) t=61.52,EEGMMIDB rest t=59.25
+87.75,59.272,47.421,73.225,1,18.35,0,0.359,focused exercise,composited,1.356,EEGMAT rest (focused) t=61.77,EEGMMIDB rest t=59.5
+88.0,40.838,29.457,52.863,1,41.903,0,0.282,focused exercise,composited,2.362,EEGMAT rest (focused) t=33.0,EEGMMIDB rest t=59.75
+88.25,40.617,29.157,52.843,1,36.78,0,0.17,focused exercise,composited,2.3,EEGMAT rest (focused) t=33.25,EEGMMIDB rest t=60.0
+88.5,40.68,29.219,53.215,1,38.755,0,0.097,focused exercise,composited,2.549,EEGMAT rest (focused) t=33.5,EEGMMIDB rest t=60.25
+88.75,39.696,28.056,52.186,1,34.175,0,0.025,focused exercise,composited,2.01,EEGMAT rest (focused) t=33.74,EEGMMIDB rest t=60.5
+89.0,39.297,27.466,52.016,1,38.599,0,0.008,focused exercise,composited,1.873,EEGMAT rest (focused) t=33.99,EEGMMIDB rest t=60.75
+89.25,37.719,25.707,50.326,1,28.431,0,0.01,focused exercise,composited,1.334,EEGMAT rest (focused) t=34.24,EEGMMIDB rest t=61.0
+89.5,36.81,24.608,49.23,0,31.331,0,0.017,focused exercise,composited,1.508,EEGMAT rest (focused) t=34.49,EEGMMIDB rest t=61.25
+89.75,36.574,24.315,49.162,0,43.742,0,0.032,focused exercise,composited,2.233,EEGMAT rest (focused) t=34.74,EEGMMIDB right fist open/close t=61.5
+90.0,37.449,25.282,50.033,1,44.86,0,0.047,focused exercise,composited,2.222,EEGMAT rest (focused) t=34.98,EEGMMIDB right fist open/close t=61.75
+90.25,29.23,17.57,41.011,0,57.011,0,0.056,distracted exercise,composited,1.576,EEGMAT arithmetic (distracted) t=95.0,EEGMMIDB right fist open/close t=62.0
+90.5,32.0,20.592,43.623,0,51.807,0,0.055,distracted exercise,composited,1.444,EEGMAT arithmetic (distracted) t=95.25,EEGMMIDB right fist open/close t=62.25
+90.75,35.83,24.481,47.435,0,63.55,0,0.182,distracted exercise,composited,2.109,EEGMAT arithmetic (distracted) t=95.5,EEGMMIDB right fist open/close t=62.5
+91.0,39.128,27.993,50.44,1,57.252,0,0.357,distracted exercise,composited,2.377,EEGMAT arithmetic (distracted) t=95.74,EEGMMIDB right fist open/close t=62.75
+91.25,41.596,30.677,52.641,1,47.634,0,0.484,distracted exercise,composited,1.944,EEGMAT arithmetic (distracted) t=95.99,EEGMMIDB right fist open/close t=63.0
+91.5,44.967,34.207,55.745,1,55.765,1,0.661,distracted exercise,composited,1.405,EEGMAT arithmetic (distracted) t=96.24,EEGMMIDB right fist open/close t=63.25
+91.75,46.934,36.289,57.672,1,44.82,1,0.678,distracted exercise,composited,1.371,EEGMAT arithmetic (distracted) t=96.49,EEGMMIDB right fist open/close t=63.5
+92.0,49.16,38.741,59.723,1,50.472,1,0.626,distracted exercise,composited,1.368,EEGMAT arithmetic (distracted) t=96.74,EEGMMIDB right fist open/close t=63.75
+92.25,49.463,39.006,59.923,1,30.282,1,0.543,distracted exercise,composited,1.335,EEGMAT arithmetic (distracted) t=96.98,EEGMMIDB right fist open/close t=64.0
+92.5,48.88,38.464,59.562,1,32.122,0,0.448,distracted exercise,composited,2.025,EEGMAT arithmetic (distracted) t=97.23,EEGMMIDB right fist open/close t=64.25
+92.75,47.385,36.63,58.32,1,33.849,0,0.356,distracted exercise,composited,1.375,EEGMAT arithmetic (distracted) t=97.48,EEGMMIDB right fist open/close t=64.5
+93.0,47.077,36.0,58.311,1,40.358,0,0.368,distracted exercise,composited,1.342,EEGMAT arithmetic (distracted) t=97.73,EEGMMIDB right fist open/close t=64.75
+93.25,44.289,32.75,55.843,1,23.556,0,0.466,distracted exercise,composited,2.297,EEGMAT arithmetic (distracted) t=97.98,EEGMMIDB right fist open/close t=65.0
+93.5,41.747,29.751,53.694,1,21.302,1,0.585,distracted exercise,composited,2.359,EEGMAT arithmetic (distracted) t=98.22,EEGMMIDB right fist open/close t=65.25
+93.75,38.17,25.931,50.306,1,20.624,1,0.643,distracted exercise,composited,2.194,EEGMAT arithmetic (distracted) t=98.47,EEGMMIDB right fist open/close t=65.5
+94.0,35.293,22.729,47.655,0,22.733,1,0.553,distracted exercise,composited,1.404,EEGMAT arithmetic (distracted) t=98.72,EEGMMIDB rest t=65.75
+94.25,32.927,20.192,45.433,0,19.236,1,0.597,distracted exercise,composited,1.365,EEGMAT arithmetic (distracted) t=98.97,EEGMMIDB rest t=66.0
+94.5,30.038,17.043,42.627,0,21.098,1,0.549,distracted exercise,composited,1.436,EEGMAT arithmetic (distracted) t=99.22,EEGMMIDB rest t=66.25
+94.75,28.592,15.431,41.232,0,27.478,1,0.54,distracted exercise,composited,2.639,EEGMAT arithmetic (distracted) t=99.46,EEGMMIDB rest t=66.5
+95.0,27.246,13.955,40.048,0,34.312,1,0.581,distracted exercise,composited,1.608,EEGMAT arithmetic (distracted) t=99.71,EEGMMIDB rest t=66.75
+95.25,26.688,13.466,39.626,0,23.593,0,0.491,distracted exercise,composited,1.467,EEGMAT arithmetic (distracted) t=99.96,EEGMMIDB rest t=67.0
+95.5,26.169,12.749,39.196,0,25.884,0,0.474,distracted exercise,composited,2.372,EEGMAT arithmetic (distracted) t=100.21,EEGMMIDB rest t=67.25
+95.75,26.253,12.806,39.339,0,34.858,0,0.431,distracted exercise,composited,2.364,EEGMAT arithmetic (distracted) t=100.46,EEGMMIDB rest t=67.5
+96.0,25.623,12.327,38.475,0,32.806,0,0.418,distracted exercise,composited,1.434,EEGMAT arithmetic (distracted) t=100.7,EEGMMIDB rest t=67.75
+96.25,25.733,12.575,38.48,0,24.869,0,0.364,distracted exercise,composited,1.339,EEGMAT arithmetic (distracted) t=100.95,EEGMMIDB rest t=68.0
+96.5,26.019,12.904,38.702,0,24.737,0,0.231,distracted exercise,composited,1.376,EEGMAT arithmetic (distracted) t=101.2,EEGMMIDB rest t=68.25
+96.75,26.367,13.359,38.65,0,24.806,0,0.169,distracted exercise,composited,1.332,EEGMAT arithmetic (distracted) t=101.45,EEGMMIDB rest t=68.5
+97.0,26.662,13.668,39.158,0,26.263,0,0.088,distracted exercise,composited,1.455,EEGMAT arithmetic (distracted) t=101.7,EEGMMIDB rest t=68.75
+97.25,27.158,14.052,39.605,0,25.19,0,0.097,distracted exercise,composited,1.918,EEGMAT arithmetic (distracted) t=101.94,EEGMMIDB rest t=69.0
+97.5,26.907,13.848,39.566,0,18.083,0,0.103,distracted exercise,composited,1.387,EEGMAT arithmetic (distracted) t=102.19,EEGMMIDB rest t=69.25
+97.75,27.075,14.136,39.71,0,29.505,0,0.152,distracted exercise,composited,1.661,EEGMAT arithmetic (distracted) t=102.44,EEGMMIDB rest t=69.5
+98.0,26.084,13.145,38.564,0,22.42,0,0.195,distracted exercise,composited,2.51,EEGMAT arithmetic (distracted) t=102.69,EEGMMIDB left fist open/close t=69.75
+98.25,26.412,13.537,38.774,0,27.529,0,0.219,distracted exercise,composited,2.363,EEGMAT arithmetic (distracted) t=102.94,EEGMMIDB left fist open/close t=70.0
+98.5,26.562,13.798,38.826,0,27.674,0,0.238,distracted exercise,composited,1.384,EEGMAT arithmetic (distracted) t=103.18,EEGMMIDB left fist open/close t=70.25
+98.75,26.485,13.675,38.78,0,33.935,0,0.23,distracted exercise,composited,1.446,EEGMAT arithmetic (distracted) t=103.43,EEGMMIDB left fist open/close t=70.5
+99.0,26.965,13.946,39.317,0,38.565,0,0.306,distracted exercise,composited,1.397,EEGMAT arithmetic (distracted) t=103.68,EEGMMIDB left fist open/close t=70.75
+99.25,28.213,15.089,40.624,0,39.85,0,0.397,distracted exercise,composited,1.631,EEGMAT arithmetic (distracted) t=103.93,EEGMMIDB left fist open/close t=71.0
+99.5,31.314,18.255,43.569,0,61.944,0,0.493,distracted exercise,composited,2.23,EEGMAT arithmetic (distracted) t=104.18,EEGMMIDB left fist open/close t=71.25
+99.75,33.828,20.849,46.241,0,54.978,1,0.635,distracted exercise,composited,2.064,EEGMAT arithmetic (distracted) t=104.42,EEGMMIDB left fist open/close t=71.5
+100.0,36.423,23.472,48.495,0,57.405,1,0.719,distracted exercise,composited,2.074,EEGMAT arithmetic (distracted) t=104.67,EEGMMIDB left fist open/close t=71.75
+100.25,37.717,24.832,49.725,0,40.71,1,0.752,distracted exercise,composited,2.414,EEGMAT arithmetic (distracted) t=104.92,EEGMMIDB left fist open/close t=72.0
+100.5,38.585,25.697,50.358,1,28.507,1,0.8,distracted exercise,composited,2.331,EEGMAT arithmetic (distracted) t=105.17,EEGMMIDB left fist open/close t=72.25
+100.75,37.722,24.787,49.706,0,19.147,1,0.765,distracted exercise,composited,2.403,EEGMAT arithmetic (distracted) t=105.42,EEGMMIDB left fist open/close t=72.5
+101.0,37.201,24.355,49.243,0,16.171,1,0.694,distracted exercise,composited,2.38,EEGMAT arithmetic (distracted) t=105.66,EEGMMIDB left fist open/close t=72.75
+101.25,36.086,23.476,48.105,0,14.147,1,0.619,distracted exercise,composited,15.994,EEGMAT arithmetic (distracted) t=105.91,EEGMMIDB left fist open/close t=73.0
+101.5,35.251,22.808,47.179,0,17.649,1,0.565,distracted exercise,composited,2.957,EEGMAT arithmetic (distracted) t=106.16,EEGMMIDB left fist open/close t=73.25
+101.75,33.921,21.701,45.757,0,17.983,1,0.544,distracted exercise,composited,2.332,EEGMAT arithmetic (distracted) t=106.41,EEGMMIDB left fist open/close t=73.5
+102.0,33.548,21.497,45.253,0,34.081,1,0.545,distracted exercise,composited,2.607,EEGMAT arithmetic (distracted) t=106.66,EEGMMIDB left fist open/close t=73.75
+102.25,32.652,20.732,44.332,0,29.105,1,0.567,distracted exercise,composited,2.237,EEGMAT arithmetic (distracted) t=106.9,EEGMMIDB rest t=74.0
+102.5,30.563,18.705,42.563,0,36.876,1,0.66,distracted exercise,composited,2.196,EEGMAT arithmetic (distracted) t=107.15,EEGMMIDB rest t=74.25
+102.75,28.582,16.571,40.74,0,31.206,1,0.751,distracted exercise,composited,1.813,EEGMAT arithmetic (distracted) t=107.4,EEGMMIDB rest t=74.5
+103.0,26.425,14.411,38.831,0,31.518,1,0.85,distracted exercise,composited,1.333,EEGMAT arithmetic (distracted) t=107.65,EEGMMIDB rest t=74.75
+103.25,25.344,13.416,37.702,0,27.741,1,0.924,distracted exercise,composited,1.253,EEGMAT arithmetic (distracted) t=107.9,EEGMMIDB rest t=75.0
+103.5,24.994,13.09,37.471,0,24.299,1,0.942,distracted exercise,composited,1.584,EEGMAT arithmetic (distracted) t=108.14,EEGMMIDB rest t=75.25
+103.75,25.822,14.067,38.077,0,29.091,1,0.861,distracted exercise,composited,1.806,EEGMAT arithmetic (distracted) t=108.39,EEGMMIDB rest t=75.5
+104.0,26.701,14.913,39.027,0,26.71,1,0.75,distracted exercise,composited,1.379,EEGMAT arithmetic (distracted) t=108.64,EEGMMIDB rest t=75.75
+104.25,28.194,16.271,40.618,0,32.067,1,0.564,distracted exercise,composited,1.629,EEGMAT arithmetic (distracted) t=108.89,EEGMMIDB rest t=76.0
+104.5,29.404,17.449,42.061,0,32.167,0,0.362,distracted exercise,composited,2.349,EEGMAT arithmetic (distracted) t=109.14,EEGMMIDB rest t=76.25
+104.75,31.045,19.168,43.802,0,37.684,0,0.27,distracted exercise,composited,2.858,EEGMAT arithmetic (distracted) t=109.38,EEGMMIDB rest t=76.5
+105.0,30.989,19.195,43.735,0,33.399,0,0.217,distracted exercise,composited,1.406,EEGMAT arithmetic (distracted) t=109.63,EEGMMIDB rest t=76.75
+105.25,31.423,19.619,44.229,0,34.322,0,0.362,distracted exercise,composited,1.383,EEGMAT arithmetic (distracted) t=109.88,EEGMMIDB rest t=77.0
+105.5,32.963,21.061,45.616,0,55.355,1,0.526,distracted exercise,composited,1.382,EEGMAT arithmetic (distracted) t=110.13,EEGMMIDB rest t=77.25
+105.75,35.504,23.58,47.92,0,61.696,1,0.666,distracted exercise,composited,1.355,EEGMAT arithmetic (distracted) t=110.38,EEGMMIDB rest t=77.5
+106.0,37.934,26.078,50.051,1,60.671,1,0.781,distracted exercise,composited,1.772,EEGMAT arithmetic (distracted) t=110.62,EEGMMIDB rest t=77.75
+106.25,40.76,28.848,52.846,1,61.658,1,0.779,distracted exercise,composited,1.707,EEGMAT arithmetic (distracted) t=110.87,EEGMMIDB right fist open/close t=78.0
+106.5,42.957,30.924,54.98,1,50.668,1,0.815,distracted exercise,composited,1.554,EEGMAT arithmetic (distracted) t=111.12,EEGMMIDB right fist open/close t=78.25
+106.75,45.266,33.093,57.326,1,56.791,1,0.83,distracted exercise,composited,2.412,EEGMAT arithmetic (distracted) t=111.37,EEGMMIDB right fist open/close t=78.5
+107.0,46.526,34.509,58.392,1,41.834,1,0.874,distracted exercise,composited,2.4,EEGMAT arithmetic (distracted) t=111.62,EEGMMIDB right fist open/close t=78.75
+107.25,46.788,34.838,58.616,1,35.208,1,0.914,distracted exercise,composited,2.373,EEGMAT arithmetic (distracted) t=111.86,EEGMMIDB right fist open/close t=79.0
+107.5,47.041,35.17,58.604,1,35.203,1,0.909,distracted exercise,composited,1.588,EEGMAT arithmetic (distracted) t=112.11,EEGMMIDB right fist open/close t=79.25
+107.75,47.37,35.429,58.943,1,41.64,1,0.912,distracted exercise,composited,1.263,EEGMAT arithmetic (distracted) t=112.36,EEGMMIDB right fist open/close t=79.5
+108.0,49.256,37.068,60.951,1,56.021,1,0.843,distracted exercise,composited,1.301,EEGMAT arithmetic (distracted) t=112.61,EEGMMIDB right fist open/close t=79.75
+108.25,51.739,39.582,63.264,1,64.128,1,0.76,distracted exercise,composited,1.329,EEGMAT arithmetic (distracted) t=112.86,EEGMMIDB right fist open/close t=80.0
+108.5,52.218,40.022,63.746,1,61.093,1,0.742,distracted exercise,composited,2.389,EEGMAT arithmetic (distracted) t=113.1,EEGMMIDB right fist open/close t=80.25
+108.75,51.68,39.475,63.085,1,55.245,1,0.748,distracted exercise,composited,3.903,EEGMAT arithmetic (distracted) t=113.35,EEGMMIDB right fist open/close t=80.5
+109.0,50.889,38.444,62.223,1,51.183,1,0.82,distracted exercise,composited,1.946,EEGMAT arithmetic (distracted) t=113.6,EEGMMIDB right fist open/close t=80.75
+109.25,49.613,37.312,60.894,1,46.342,1,0.91,distracted exercise,composited,1.793,EEGMAT arithmetic (distracted) t=113.85,EEGMMIDB right fist open/close t=81.0
+109.5,48.519,36.316,59.654,1,37.545,1,0.94,distracted exercise,composited,1.398,EEGMAT arithmetic (distracted) t=114.1,EEGMMIDB right fist open/close t=81.25
+109.75,45.663,33.459,56.826,1,22.518,1,0.956,distracted exercise,composited,1.417,EEGMAT arithmetic (distracted) t=114.34,EEGMMIDB right fist open/close t=81.5
+110.0,43.871,31.451,55.333,1,20.333,1,0.959,distracted exercise,composited,1.377,EEGMAT arithmetic (distracted) t=114.59,EEGMMIDB right fist open/close t=81.75
+110.25,42.731,30.196,54.308,1,21.528,1,0.963,distracted exercise,composited,1.865,EEGMAT arithmetic (distracted) t=114.84,EEGMMIDB rest t=82.0
+110.5,41.526,28.798,53.282,1,20.737,1,0.966,distracted exercise,composited,1.857,EEGMAT arithmetic (distracted) t=115.09,EEGMMIDB rest t=82.25
+110.75,39.687,26.889,51.454,1,19.569,1,0.974,distracted exercise,composited,1.304,EEGMAT arithmetic (distracted) t=115.34,EEGMMIDB rest t=82.5
+111.0,38.141,25.387,49.731,0,37.473,1,0.977,distracted exercise,composited,4.129,EEGMAT arithmetic (distracted) t=115.58,EEGMMIDB rest t=82.75
+111.25,37.27,24.368,48.871,0,53.679,1,0.984,distracted exercise,composited,1.782,EEGMAT arithmetic (distracted) t=115.83,EEGMMIDB rest t=83.0
+111.5,36.991,24.161,48.479,0,57.745,1,0.983,distracted exercise,composited,1.312,EEGMAT arithmetic (distracted) t=116.08,EEGMMIDB rest t=83.25
+111.75,37.351,24.654,49.242,0,59.56,1,0.978,distracted exercise,composited,1.305,EEGMAT arithmetic (distracted) t=116.33,EEGMMIDB rest t=83.5
+112.0,38.205,25.771,50.336,1,61.426,1,0.948,distracted exercise,composited,1.443,EEGMAT arithmetic (distracted) t=116.58,EEGMMIDB rest t=83.75
+112.25,40.499,28.185,52.83,1,73.875,1,0.826,distracted exercise,composited,1.465,EEGMAT arithmetic (distracted) t=116.82,EEGMMIDB rest t=84.0
+112.5,43.769,31.676,56.411,1,76.785,1,0.796,distracted exercise,composited,1.933,EEGMAT arithmetic (distracted) t=117.07,EEGMMIDB rest t=84.25
+112.75,48.4,36.599,60.987,1,78.084,1,0.687,distracted exercise,composited,1.349,EEGMAT arithmetic (distracted) t=117.32,EEGMMIDB rest t=84.5
+113.0,53.191,41.62,65.62,1,77.834,1,0.602,distracted exercise,composited,2.468,EEGMAT arithmetic (distracted) t=117.57,EEGMMIDB rest t=84.75
+113.25,57.953,46.61,70.326,1,78.667,1,0.534,distracted exercise,composited,1.794,EEGMAT arithmetic (distracted) t=117.82,EEGMMIDB rest t=85.0
+113.5,62.809,51.767,75.139,0,79.011,0,0.448,distracted exercise,composited,2.696,EEGMAT arithmetic (distracted) t=118.06,EEGMMIDB rest t=85.25
+113.75,66.534,55.418,78.865,0,64.268,0,0.429,distracted exercise,composited,2.148,EEGMAT arithmetic (distracted) t=118.31,EEGMMIDB rest t=85.5
+114.0,66.839,55.837,79.339,0,41.131,0,0.384,distracted exercise,composited,3.369,EEGMAT arithmetic (distracted) t=118.56,EEGMMIDB rest t=85.75
+114.25,65.374,54.412,78.254,0,36.099,0,0.447,distracted exercise,composited,3.908,EEGMAT arithmetic (distracted) t=118.81,EEGMMIDB rest t=86.0
+114.5,62.985,51.91,76.205,0,29.08,0,0.492,distracted exercise,composited,3.721,EEGMAT arithmetic (distracted) t=119.06,EEGMMIDB left fist open/close t=86.25
+114.75,60.342,49.079,73.829,1,27.849,1,0.59,distracted exercise,composited,4.075,EEGMAT arithmetic (distracted) t=119.3,EEGMMIDB left fist open/close t=86.5
+115.0,57.526,46.077,71.085,1,27.633,1,0.703,distracted exercise,composited,2.521,EEGMAT arithmetic (distracted) t=119.55,EEGMMIDB left fist open/close t=86.75
+115.25,54.544,42.674,68.108,1,38.085,1,0.803,distracted exercise,composited,2.483,EEGMAT arithmetic (distracted) t=119.8,EEGMMIDB left fist open/close t=87.0
+115.5,51.19,38.914,64.721,1,36.542,1,0.866,distracted exercise,composited,1.784,EEGMAT arithmetic (distracted) t=120.05,EEGMMIDB left fist open/close t=87.25
+115.75,47.671,35.035,61.36,1,35.851,1,0.881,distracted exercise,composited,2.058,EEGMAT arithmetic (distracted) t=120.3,EEGMMIDB left fist open/close t=87.5
+116.0,43.987,30.986,57.782,1,33.626,1,0.882,distracted exercise,composited,1.438,EEGMAT arithmetic (distracted) t=120.54,EEGMMIDB left fist open/close t=87.75
+116.25,41.055,27.473,55.006,1,43.485,1,0.862,distracted exercise,composited,1.547,EEGMAT arithmetic (distracted) t=120.79,EEGMMIDB left fist open/close t=88.0
+116.5,37.322,23.128,51.476,1,34.22,1,0.843,distracted exercise,composited,3.314,EEGMAT arithmetic (distracted) t=121.04,EEGMMIDB left fist open/close t=88.25
+116.75,34.063,19.829,48.15,0,25.155,1,0.816,distracted exercise,composited,3.239,EEGMAT arithmetic (distracted) t=121.29,EEGMMIDB left fist open/close t=88.5
+117.0,32.642,18.323,46.727,0,24.079,1,0.795,distracted exercise,composited,1.91,EEGMAT arithmetic (distracted) t=121.54,EEGMMIDB left fist open/close t=88.75
+117.25,31.348,17.098,45.121,0,20.569,1,0.792,distracted exercise,composited,1.565,EEGMAT arithmetic (distracted) t=121.78,EEGMMIDB left fist open/close t=89.0
+117.5,30.391,16.258,43.888,0,17.596,1,0.8,distracted exercise,composited,1.458,EEGMAT arithmetic (distracted) t=122.03,EEGMMIDB left fist open/close t=89.25
+117.75,29.246,15.4,42.22,0,14.108,1,0.813,distracted exercise,composited,2.386,EEGMAT arithmetic (distracted) t=122.28,EEGMMIDB left fist open/close t=89.5
+118.0,28.465,14.701,41.397,0,18.264,1,0.841,distracted exercise,composited,1.854,EEGMAT arithmetic (distracted) t=122.53,EEGMMIDB left fist open/close t=89.75
+118.25,26.693,13.074,39.797,0,16.818,1,0.849,distracted exercise,composited,2.687,EEGMAT arithmetic (distracted) t=122.78,EEGMMIDB left fist open/close t=90.0
+118.5,25.072,11.567,38.289,0,17.091,1,0.839,distracted exercise,composited,2.378,EEGMAT arithmetic (distracted) t=123.02,EEGMMIDB rest t=90.25
+118.75,23.175,9.904,36.391,0,13.092,1,0.834,distracted exercise,composited,1.711,EEGMAT arithmetic (distracted) t=123.27,EEGMMIDB rest t=90.5
+119.0,21.786,8.577,35.125,0,16.955,1,0.761,distracted exercise,composited,1.621,EEGMAT arithmetic (distracted) t=123.52,EEGMMIDB rest t=90.75
+119.25,19.08,6.371,32.641,0,11.009,1,0.714,distracted exercise,composited,1.414,EEGMAT arithmetic (distracted) t=123.77,EEGMMIDB rest t=91.0
+119.5,29.23,17.57,41.011,0,57.011,1,0.699,distracted exercise,composited,1.576,EEGMAT arithmetic (distracted) t=95.0,EEGMMIDB rest t=91.25
+119.75,32.0,20.592,43.623,0,51.807,1,0.709,distracted exercise,composited,1.444,EEGMAT arithmetic (distracted) t=95.25,EEGMMIDB rest t=91.5
+120.0,35.83,24.481,47.435,0,63.55,1,0.794,distracted exercise,composited,2.109,EEGMAT arithmetic (distracted) t=95.5,EEGMMIDB rest t=91.75
+120.25,39.128,27.993,50.44,1,57.252,1,0.858,distracted exercise,composited,2.377,EEGMAT arithmetic (distracted) t=95.74,EEGMMIDB rest t=92.0
+120.5,41.596,30.677,52.641,1,47.634,1,0.907,distracted exercise,composited,1.944,EEGMAT arithmetic (distracted) t=95.99,EEGMMIDB rest t=92.25
+120.75,44.967,34.207,55.745,1,55.765,1,0.934,distracted exercise,composited,1.405,EEGMAT arithmetic (distracted) t=96.24,EEGMMIDB rest t=92.5
+121.0,46.934,36.289,57.672,1,44.82,1,0.961,distracted exercise,composited,1.371,EEGMAT arithmetic (distracted) t=96.49,EEGMMIDB rest t=92.75
+121.25,49.16,38.741,59.723,1,50.472,1,0.982,distracted exercise,composited,1.368,EEGMAT arithmetic (distracted) t=96.74,EEGMMIDB rest t=93.0
+121.5,49.463,39.006,59.923,1,30.282,1,0.982,distracted exercise,composited,1.335,EEGMAT arithmetic (distracted) t=96.98,EEGMMIDB rest t=93.25
+121.75,48.88,38.464,59.562,1,32.122,1,0.982,distracted exercise,composited,2.025,EEGMAT arithmetic (distracted) t=97.23,EEGMMIDB rest t=93.5
+122.0,47.385,36.63,58.32,1,33.849,1,0.977,distracted exercise,composited,1.375,EEGMAT arithmetic (distracted) t=97.48,EEGMMIDB rest t=93.75
+122.25,47.077,36.0,58.311,1,40.358,1,0.974,distracted exercise,composited,1.342,EEGMAT arithmetic (distracted) t=97.73,EEGMMIDB rest t=94.0
+122.5,44.289,32.75,55.843,1,23.556,1,0.969,distracted exercise,composited,2.297,EEGMAT arithmetic (distracted) t=97.98,EEGMMIDB rest t=94.25
+122.75,41.747,29.751,53.694,1,21.302,1,0.963,distracted exercise,composited,2.359,EEGMAT arithmetic (distracted) t=98.22,EEGMMIDB right fist open/close t=94.5
+123.0,38.17,25.931,50.306,1,20.624,1,0.958,distracted exercise,composited,2.194,EEGMAT arithmetic (distracted) t=98.47,EEGMMIDB right fist open/close t=94.75
+123.25,35.293,22.729,47.655,0,22.733,1,0.953,distracted exercise,composited,1.404,EEGMAT arithmetic (distracted) t=98.72,EEGMMIDB right fist open/close t=95.0
+123.5,32.927,20.192,45.433,0,19.236,1,0.942,distracted exercise,composited,1.365,EEGMAT arithmetic (distracted) t=98.97,EEGMMIDB right fist open/close t=95.25
+123.75,30.038,17.043,42.627,0,21.098,1,0.91,distracted exercise,composited,1.436,EEGMAT arithmetic (distracted) t=99.22,EEGMMIDB right fist open/close t=95.5
+124.0,28.592,15.431,41.232,0,27.478,1,0.797,distracted exercise,composited,2.639,EEGMAT arithmetic (distracted) t=99.46,EEGMMIDB right fist open/close t=95.75
+124.25,27.246,13.955,40.048,0,34.312,1,0.688,distracted exercise,composited,1.608,EEGMAT arithmetic (distracted) t=99.71,EEGMMIDB right fist open/close t=96.0
+124.5,26.688,13.466,39.626,0,23.593,1,0.603,distracted exercise,composited,1.467,EEGMAT arithmetic (distracted) t=99.96,EEGMMIDB right fist open/close t=96.25
+124.75,26.169,12.749,39.196,0,25.884,1,0.605,distracted exercise,composited,2.372,EEGMAT arithmetic (distracted) t=100.21,EEGMMIDB right fist open/close t=96.5
+125.0,26.253,12.806,39.339,0,34.858,1,0.635,distracted exercise,composited,2.364,EEGMAT arithmetic (distracted) t=100.46,EEGMMIDB right fist open/close t=96.75
+125.25,25.623,12.327,38.475,0,32.806,1,0.677,distracted exercise,composited,1.434,EEGMAT arithmetic (distracted) t=100.7,EEGMMIDB right fist open/close t=97.0
+125.5,25.733,12.575,38.48,0,24.869,1,0.676,distracted exercise,composited,1.339,EEGMAT arithmetic (distracted) t=100.95,EEGMMIDB right fist open/close t=97.25
+125.75,26.019,12.904,38.702,0,24.737,1,0.654,distracted exercise,composited,1.376,EEGMAT arithmetic (distracted) t=101.2,EEGMMIDB right fist open/close t=97.5
+126.0,26.367,13.359,38.65,0,24.806,1,0.618,distracted exercise,composited,1.332,EEGMAT arithmetic (distracted) t=101.45,EEGMMIDB right fist open/close t=97.75
+126.25,26.662,13.668,39.158,0,26.263,0,0.477,distracted exercise,composited,1.455,EEGMAT arithmetic (distracted) t=101.7,EEGMMIDB right fist open/close t=98.0
+126.5,27.158,14.052,39.605,0,25.19,0,0.412,distracted exercise,composited,1.918,EEGMAT arithmetic (distracted) t=101.94,EEGMMIDB right fist open/close t=98.25
+126.75,26.907,13.848,39.566,0,18.083,0,0.284,distracted exercise,composited,1.387,EEGMAT arithmetic (distracted) t=102.19,EEGMMIDB rest t=98.5
+127.0,27.075,14.136,39.71,0,29.505,0,0.238,distracted exercise,composited,1.661,EEGMAT arithmetic (distracted) t=102.44,EEGMMIDB rest t=98.75
+127.25,26.084,13.145,38.564,0,22.42,0,0.266,distracted exercise,composited,2.51,EEGMAT arithmetic (distracted) t=102.69,EEGMMIDB rest t=99.0
+127.5,26.412,13.537,38.774,0,27.529,0,0.342,distracted exercise,composited,2.363,EEGMAT arithmetic (distracted) t=102.94,EEGMMIDB rest t=99.25
+127.75,26.562,13.798,38.826,0,27.674,0,0.426,distracted exercise,composited,1.384,EEGMAT arithmetic (distracted) t=103.18,EEGMMIDB rest t=99.5
+128.0,26.485,13.675,38.78,0,33.935,1,0.509,distracted exercise,composited,1.446,EEGMAT arithmetic (distracted) t=103.43,EEGMMIDB rest t=99.75
+128.25,26.965,13.946,39.317,0,38.565,1,0.68,distracted exercise,composited,1.397,EEGMAT arithmetic (distracted) t=103.68,EEGMMIDB rest t=100.0
+128.5,28.213,15.089,40.624,0,39.85,1,0.754,distracted exercise,composited,1.631,EEGMAT arithmetic (distracted) t=103.93,EEGMMIDB rest t=100.25
+128.75,31.314,18.255,43.569,0,61.944,1,0.844,distracted exercise,composited,2.23,EEGMAT arithmetic (distracted) t=104.18,EEGMMIDB rest t=100.5
+129.0,33.828,20.849,46.241,0,54.978,1,0.896,distracted exercise,composited,2.064,EEGMAT arithmetic (distracted) t=104.42,EEGMMIDB rest t=100.75
+129.25,36.423,23.472,48.495,0,57.405,1,0.905,distracted exercise,composited,2.074,EEGMAT arithmetic (distracted) t=104.67,EEGMMIDB rest t=101.0
+129.5,37.717,24.832,49.725,0,40.71,1,0.895,distracted exercise,composited,2.414,EEGMAT arithmetic (distracted) t=104.92,EEGMMIDB rest t=101.25
+129.75,38.585,25.697,50.358,1,28.507,1,0.816,distracted exercise,composited,2.331,EEGMAT arithmetic (distracted) t=105.17,EEGMMIDB rest t=101.5
+130.0,37.722,24.787,49.706,0,19.147,1,0.704,distracted exercise,composited,2.403,EEGMAT arithmetic (distracted) t=105.42,EEGMMIDB rest t=101.75
+130.25,37.201,24.355,49.243,0,16.171,1,0.529,distracted exercise,composited,2.38,EEGMAT arithmetic (distracted) t=105.66,EEGMMIDB rest t=102.0
+130.5,36.086,23.476,48.105,0,14.147,0,0.369,distracted exercise,composited,15.994,EEGMAT arithmetic (distracted) t=105.91,EEGMMIDB rest t=102.25
+130.75,35.251,22.808,47.179,0,17.649,0,0.245,distracted exercise,composited,2.957,EEGMAT arithmetic (distracted) t=106.16,EEGMMIDB right fist open/close t=102.5
+131.0,33.921,21.701,45.757,0,17.983,0,0.17,distracted exercise,composited,2.332,EEGMAT arithmetic (distracted) t=106.41,EEGMMIDB right fist open/close t=102.75
+131.25,33.548,21.497,45.253,0,34.081,0,0.144,distracted exercise,composited,2.607,EEGMAT arithmetic (distracted) t=106.66,EEGMMIDB right fist open/close t=103.0
+131.5,32.652,20.732,44.332,0,29.105,0,0.138,distracted exercise,composited,2.237,EEGMAT arithmetic (distracted) t=106.9,EEGMMIDB right fist open/close t=103.25
+131.75,30.563,18.705,42.563,0,36.876,0,0.158,distracted exercise,composited,2.196,EEGMAT arithmetic (distracted) t=107.15,EEGMMIDB right fist open/close t=103.5
+132.0,28.582,16.571,40.74,0,31.206,0,0.214,distracted exercise,composited,1.813,EEGMAT arithmetic (distracted) t=107.4,EEGMMIDB right fist open/close t=103.75
+132.25,26.425,14.411,38.831,0,31.518,0,0.367,distracted exercise,composited,1.333,EEGMAT arithmetic (distracted) t=107.65,EEGMMIDB right fist open/close t=104.0
+132.5,25.344,13.416,37.702,0,27.741,1,0.537,distracted exercise,composited,1.253,EEGMAT arithmetic (distracted) t=107.9,EEGMMIDB right fist open/close t=104.25
+132.75,24.994,13.09,37.471,0,24.299,1,0.699,distracted exercise,composited,1.584,EEGMAT arithmetic (distracted) t=108.14,EEGMMIDB right fist open/close t=104.5
+133.0,25.822,14.067,38.077,0,29.091,1,0.845,distracted exercise,composited,1.806,EEGMAT arithmetic (distracted) t=108.39,EEGMMIDB right fist open/close t=104.75
+133.25,26.701,14.913,39.027,0,26.71,1,0.887,distracted exercise,composited,1.379,EEGMAT arithmetic (distracted) t=108.64,EEGMMIDB right fist open/close t=105.0
+133.5,28.194,16.271,40.618,0,32.067,1,0.858,distracted exercise,composited,1.629,EEGMAT arithmetic (distracted) t=108.89,EEGMMIDB right fist open/close t=105.25
+133.75,29.404,17.449,42.061,0,32.167,1,0.732,distracted exercise,composited,2.349,EEGMAT arithmetic (distracted) t=109.14,EEGMMIDB right fist open/close t=105.5
+134.0,31.045,19.168,43.802,0,37.684,1,0.61,distracted exercise,composited,2.858,EEGMAT arithmetic (distracted) t=109.38,EEGMMIDB right fist open/close t=105.75
+134.25,30.989,19.195,43.735,0,33.399,1,0.511,distracted exercise,composited,1.406,EEGMAT arithmetic (distracted) t=109.63,EEGMMIDB right fist open/close t=106.0
+134.5,31.423,19.619,44.229,0,34.322,0,0.465,distracted exercise,composited,1.383,EEGMAT arithmetic (distracted) t=109.88,EEGMMIDB right fist open/close t=106.25
+134.75,32.963,21.061,45.616,0,55.355,1,0.534,distracted exercise,composited,1.382,EEGMAT arithmetic (distracted) t=110.13,EEGMMIDB right fist open/close t=106.5
+135.0,35.504,23.58,47.92,0,61.696,1,0.645,distracted exercise,composited,1.355,EEGMAT arithmetic (distracted) t=110.38,EEGMMIDB rest t=106.75
+135.25,37.934,26.078,50.051,1,60.671,1,0.706,distracted exercise,composited,1.772,EEGMAT arithmetic (distracted) t=110.62,EEGMMIDB rest t=107.0
+135.5,40.76,28.848,52.846,1,61.658,1,0.767,distracted exercise,composited,1.707,EEGMAT arithmetic (distracted) t=110.87,EEGMMIDB rest t=107.25
+135.75,42.957,30.924,54.98,1,50.668,1,0.84,distracted exercise,composited,1.554,EEGMAT arithmetic (distracted) t=111.12,EEGMMIDB rest t=107.5
+136.0,45.266,33.093,57.326,1,56.791,1,0.874,distracted exercise,composited,2.412,EEGMAT arithmetic (distracted) t=111.37,EEGMMIDB rest t=107.75
+136.25,46.526,34.509,58.392,1,41.834,1,0.929,distracted exercise,composited,2.4,EEGMAT arithmetic (distracted) t=111.62,EEGMMIDB rest t=108.0
+136.5,46.788,34.838,58.616,1,35.208,1,0.953,distracted exercise,composited,2.373,EEGMAT arithmetic (distracted) t=111.86,EEGMMIDB rest t=108.25
+136.75,47.041,35.17,58.604,1,35.203,1,0.955,distracted exercise,composited,1.588,EEGMAT arithmetic (distracted) t=112.11,EEGMMIDB rest t=108.5
+137.0,47.37,35.429,58.943,1,41.64,1,0.9,distracted exercise,composited,1.263,EEGMAT arithmetic (distracted) t=112.36,EEGMMIDB rest t=108.75
+137.25,49.256,37.068,60.951,1,56.021,1,0.827,distracted exercise,composited,1.301,EEGMAT arithmetic (distracted) t=112.61,EEGMMIDB rest t=109.0
+137.5,51.739,39.582,63.264,1,64.128,1,0.679,distracted exercise,composited,1.329,EEGMAT arithmetic (distracted) t=112.86,EEGMMIDB rest t=109.25
+137.75,52.218,40.022,63.746,1,61.093,0,0.48,distracted exercise,composited,2.389,EEGMAT arithmetic (distracted) t=113.1,EEGMMIDB rest t=109.5
+138.0,51.68,39.475,63.085,1,55.245,0,0.314,distracted exercise,composited,3.903,EEGMAT arithmetic (distracted) t=113.35,EEGMMIDB rest t=109.75
+138.25,50.889,38.444,62.223,1,51.183,0,0.174,distracted exercise,composited,1.946,EEGMAT arithmetic (distracted) t=113.6,EEGMMIDB rest t=110.0
+138.5,49.613,37.312,60.894,1,46.342,0,0.116,distracted exercise,composited,1.793,EEGMAT arithmetic (distracted) t=113.85,EEGMMIDB rest t=110.25
+138.75,48.519,36.316,59.654,1,37.545,0,0.122,distracted exercise,composited,1.398,EEGMAT arithmetic (distracted) t=114.1,EEGMMIDB rest t=110.5
+139.0,45.663,33.459,56.826,1,22.518,0,0.12,distracted exercise,composited,1.417,EEGMAT arithmetic (distracted) t=114.34,EEGMMIDB left fist open/close t=110.75
+139.25,43.871,31.451,55.333,1,20.333,0,0.13,distracted exercise,composited,1.377,EEGMAT arithmetic (distracted) t=114.59,EEGMMIDB left fist open/close t=111.0
+139.5,42.731,30.196,54.308,1,21.528,0,0.167,distracted exercise,composited,1.865,EEGMAT arithmetic (distracted) t=114.84,EEGMMIDB left fist open/close t=111.25
+139.75,41.526,28.798,53.282,1,20.737,0,0.276,distracted exercise,composited,1.857,EEGMAT arithmetic (distracted) t=115.09,EEGMMIDB left fist open/close t=111.5
+140.0,39.687,26.889,51.454,1,19.569,0,0.402,distracted exercise,composited,1.304,EEGMAT arithmetic (distracted) t=115.34,EEGMMIDB left fist open/close t=111.75
+140.25,38.141,25.387,49.731,0,37.473,1,0.516,distracted exercise,composited,4.129,EEGMAT arithmetic (distracted) t=115.58,EEGMMIDB left fist open/close t=112.0
+140.5,37.27,24.368,48.871,0,53.679,1,0.638,distracted exercise,composited,1.782,EEGMAT arithmetic (distracted) t=115.83,EEGMMIDB left fist open/close t=112.25
+140.75,36.991,24.161,48.479,0,57.745,1,0.712,distracted exercise,composited,1.312,EEGMAT arithmetic (distracted) t=116.08,EEGMMIDB left fist open/close t=112.5
+141.0,37.351,24.654,49.242,0,59.56,1,0.792,distracted exercise,composited,1.305,EEGMAT arithmetic (distracted) t=116.33,EEGMMIDB left fist open/close t=112.75
+141.25,38.205,25.771,50.336,1,61.426,1,0.86,distracted exercise,composited,1.443,EEGMAT arithmetic (distracted) t=116.58,EEGMMIDB left fist open/close t=113.0
+141.5,40.499,28.185,52.83,1,73.875,1,0.898,distracted exercise,composited,1.465,EEGMAT arithmetic (distracted) t=116.82,EEGMMIDB left fist open/close t=113.25
+141.75,43.769,31.676,56.411,1,76.785,1,0.909,distracted exercise,composited,1.933,EEGMAT arithmetic (distracted) t=117.07,EEGMMIDB left fist open/close t=113.5
+142.0,48.4,36.599,60.987,1,78.084,1,0.916,distracted exercise,composited,1.349,EEGMAT arithmetic (distracted) t=117.32,EEGMMIDB left fist open/close t=113.75
+142.25,53.191,41.62,65.62,1,77.834,1,0.92,distracted exercise,composited,2.468,EEGMAT arithmetic (distracted) t=117.57,EEGMMIDB left fist open/close t=114.0
+142.5,57.953,46.61,70.326,1,78.667,1,0.885,distracted exercise,composited,1.794,EEGMAT arithmetic (distracted) t=117.82,EEGMMIDB left fist open/close t=114.25
+142.75,62.809,51.767,75.139,0,79.011,1,0.833,distracted exercise,composited,2.696,EEGMAT arithmetic (distracted) t=118.06,EEGMMIDB left fist open/close t=114.5
+143.0,66.534,55.418,78.865,0,64.268,1,0.755,distracted exercise,composited,2.148,EEGMAT arithmetic (distracted) t=118.31,EEGMMIDB left fist open/close t=114.75
+143.25,66.839,55.837,79.339,0,41.131,1,0.717,distracted exercise,composited,3.369,EEGMAT arithmetic (distracted) t=118.56,EEGMMIDB rest t=115.0
+143.5,65.374,54.412,78.254,0,36.099,1,0.65,distracted exercise,composited,3.908,EEGMAT arithmetic (distracted) t=118.81,EEGMMIDB rest t=115.25
+143.75,62.985,51.91,76.205,0,29.08,1,0.692,distracted exercise,composited,3.721,EEGMAT arithmetic (distracted) t=119.06,EEGMMIDB rest t=115.5
+144.0,60.342,49.079,73.829,1,27.849,1,0.772,distracted exercise,composited,4.075,EEGMAT arithmetic (distracted) t=119.3,EEGMMIDB rest t=115.75
+144.25,57.526,46.077,71.085,1,27.633,1,0.817,distracted exercise,composited,2.521,EEGMAT arithmetic (distracted) t=119.55,EEGMMIDB rest t=116.0
+144.5,54.544,42.674,68.108,1,38.085,1,0.932,distracted exercise,composited,2.483,EEGMAT arithmetic (distracted) t=119.8,EEGMMIDB rest t=116.25
+144.75,51.19,38.914,64.721,1,36.542,1,0.945,distracted exercise,composited,1.784,EEGMAT arithmetic (distracted) t=120.05,EEGMMIDB rest t=116.5
+145.0,47.671,35.035,61.36,1,35.851,1,0.929,distracted exercise,composited,2.058,EEGMAT arithmetic (distracted) t=120.3,EEGMMIDB rest t=116.75
+145.25,43.987,30.986,57.782,1,33.626,1,0.903,distracted exercise,composited,1.438,EEGMAT arithmetic (distracted) t=120.54,EEGMMIDB rest t=117.0
+145.5,41.055,27.473,55.006,1,43.485,1,0.838,distracted exercise,composited,1.547,EEGMAT arithmetic (distracted) t=120.79,EEGMMIDB rest t=117.25
+145.75,37.322,23.128,51.476,1,34.22,1,0.757,distracted exercise,composited,3.314,EEGMAT arithmetic (distracted) t=121.04,EEGMMIDB rest t=117.5
+146.0,34.063,19.829,48.15,0,25.155,1,0.614,distracted exercise,composited,3.239,EEGMAT arithmetic (distracted) t=121.29,EEGMMIDB rest t=117.75
+146.25,32.642,18.323,46.727,0,24.079,0,0.494,distracted exercise,composited,1.91,EEGMAT arithmetic (distracted) t=121.54,EEGMMIDB rest t=118.0
+146.5,31.348,17.098,45.121,0,20.569,0,0.383,distracted exercise,composited,1.565,EEGMAT arithmetic (distracted) t=121.78,EEGMMIDB rest t=118.25
+146.75,30.391,16.258,43.888,0,17.596,0,0.243,distracted exercise,composited,1.458,EEGMAT arithmetic (distracted) t=122.03,EEGMMIDB rest t=118.5
+147.0,29.246,15.4,42.22,0,14.108,0,0.195,distracted exercise,composited,2.386,EEGMAT arithmetic (distracted) t=122.28,EEGMMIDB rest t=118.75
+147.25,28.465,14.701,41.397,0,18.264,0,0.119,distracted exercise,composited,1.854,EEGMAT arithmetic (distracted) t=122.53,EEGMMIDB left fist open/close t=119.0
+147.5,26.693,13.074,39.797,0,16.818,0,0.103,distracted exercise,composited,2.687,EEGMAT arithmetic (distracted) t=122.78,EEGMMIDB left fist open/close t=119.25
+147.75,25.072,11.567,38.289,0,17.091,0,0.109,distracted exercise,composited,2.378,EEGMAT arithmetic (distracted) t=123.02,EEGMMIDB left fist open/close t=119.5
+148.0,23.175,9.904,36.391,0,13.092,0,0.197,distracted exercise,composited,1.711,EEGMAT arithmetic (distracted) t=123.27,EEGMMIDB left fist open/close t=119.75
+148.25,21.786,8.577,35.125,0,16.955,0,0.399,distracted exercise,composited,1.621,EEGMAT arithmetic (distracted) t=123.52,EEGMMIDB left fist open/close t=120.0
+148.5,19.08,6.371,32.641,0,11.009,1,0.56,distracted exercise,composited,1.414,EEGMAT arithmetic (distracted) t=123.77,EEGMMIDB left fist open/close t=120.25
+148.75,29.23,17.57,41.011,0,57.011,1,0.772,distracted exercise,composited,1.576,EEGMAT arithmetic (distracted) t=95.0,EEGMMIDB left fist open/close t=120.5
+149.0,32.0,20.592,43.623,0,51.807,1,0.871,distracted exercise,composited,1.444,EEGMAT arithmetic (distracted) t=95.25,EEGMMIDB left fist open/close t=120.75
+149.25,35.83,24.481,47.435,0,63.55,1,0.883,distracted exercise,composited,2.109,EEGMAT arithmetic (distracted) t=95.5,EEGMMIDB left fist open/close t=121.0
+149.5,39.128,27.993,50.44,1,57.252,1,0.857,distracted exercise,composited,2.377,EEGMAT arithmetic (distracted) t=95.74,EEGMMIDB left fist open/close t=121.25
+149.75,41.596,30.677,52.641,1,47.634,1,0.659,distracted exercise,composited,1.944,EEGMAT arithmetic (distracted) t=95.99,EEGMMIDB left fist open/close t=121.5
+150.0,44.967,34.207,55.745,1,55.765,1,0.535,distracted exercise,composited,1.405,EEGMAT arithmetic (distracted) t=96.24,EEGMMIDB left fist open/close t=121.75
+150.25,38.967,26.891,51.51,1,55.547,0,0.364,focused exercise,composited,1.439,EEGMAT rest (focused) t=35.23,EEGMMIDB left fist open/close t=122.0
+150.5,41.391,29.528,53.917,1,58.903,0,0.263,focused exercise,composited,1.343,EEGMAT rest (focused) t=35.48,EEGMMIDB left fist open/close t=122.25
+150.75,43.575,31.697,56.102,1,69.873,0,0.317,focused exercise,composited,1.427,EEGMAT rest (focused) t=35.73,EEGMMIDB left fist open/close t=122.5
+151.0,45.807,33.962,58.485,1,68.69,0,0.346,focused exercise,composited,1.422,EEGMAT rest (focused) t=35.98,EEGMMIDB left fist open/close t=122.75
+151.25,48.598,36.942,61.237,1,70.275,0,0.414,focused exercise,composited,1.517,EEGMAT rest (focused) t=36.22,EEGMMIDB rest t=123.0
+151.5,49.965,38.229,62.68,1,55.154,0,0.066,focused exercise,composited,1.557,EEGMAT rest (focused) t=36.47,EEGMMIDB rest t=2.0
+151.75,51.352,39.371,64.496,1,50.815,0,0.152,focused exercise,composited,2.535,EEGMAT rest (focused) t=36.72,EEGMMIDB rest t=2.25
+152.0,52.561,40.42,65.715,1,53.115,0,0.242,focused exercise,composited,2.531,EEGMAT rest (focused) t=36.97,EEGMMIDB rest t=2.5
+152.25,54.186,41.977,67.608,1,47.926,0,0.307,focused exercise,composited,1.53,EEGMAT rest (focused) t=37.22,EEGMMIDB rest t=2.75
+152.5,55.435,43.317,69.053,1,46.322,0,0.284,focused exercise,composited,1.328,EEGMAT rest (focused) t=37.46,EEGMMIDB rest t=3.0
+152.75,54.024,41.736,67.596,1,26.813,0,0.251,focused exercise,composited,1.605,EEGMAT rest (focused) t=37.71,EEGMMIDB rest t=3.25
+153.0,52.72,40.24,66.354,1,29.201,0,0.188,focused exercise,composited,1.532,EEGMAT rest (focused) t=37.96,EEGMMIDB rest t=3.5
+153.25,51.272,38.732,65.211,1,38.178,0,0.168,focused exercise,composited,1.354,EEGMAT rest (focused) t=38.21,EEGMMIDB rest t=3.75
+153.5,49.865,37.277,64.094,1,42.02,0,0.191,focused exercise,composited,1.27,EEGMAT rest (focused) t=38.46,EEGMMIDB rest t=4.0
+153.75,47.463,34.728,61.681,1,41.041,0,0.186,focused exercise,composited,1.286,EEGMAT rest (focused) t=38.7,EEGMMIDB right fist open/close t=4.25
+154.0,45.231,32.488,59.367,1,41.909,0,0.362,focused exercise,composited,1.63,EEGMAT rest (focused) t=38.95,EEGMMIDB right fist open/close t=4.5
+154.25,43.344,30.567,57.413,1,47.629,0,0.496,focused exercise,composited,3.128,EEGMAT rest (focused) t=39.2,EEGMMIDB right fist open/close t=4.75
+154.5,44.102,31.447,58.021,1,64.258,1,0.648,focused exercise,composited,2.356,EEGMAT rest (focused) t=39.45,EEGMMIDB right fist open/close t=5.0
+154.75,43.877,31.608,57.418,1,48.107,1,0.829,focused exercise,composited,3.413,EEGMAT rest (focused) t=39.7,EEGMMIDB right fist open/close t=5.25
+155.0,43.997,32.069,57.1,1,54.563,1,0.857,focused exercise,composited,1.761,EEGMAT rest (focused) t=39.94,EEGMMIDB right fist open/close t=5.5
+155.25,43.484,31.882,56.386,1,41.767,1,0.911,focused exercise,composited,1.684,EEGMAT rest (focused) t=40.19,EEGMMIDB right fist open/close t=5.75
+155.5,43.182,31.591,56.007,1,42.698,1,0.863,focused exercise,composited,1.603,EEGMAT rest (focused) t=40.44,EEGMMIDB right fist open/close t=6.0
+155.75,43.583,32.061,56.191,1,31.624,1,0.82,focused exercise,composited,1.415,EEGMAT rest (focused) t=40.69,EEGMMIDB right fist open/close t=6.25
+156.0,43.54,32.175,55.889,1,28.682,1,0.791,focused exercise,composited,2.02,EEGMAT rest (focused) t=40.94,EEGMMIDB right fist open/close t=6.5
+156.25,42.069,30.728,54.05,1,20.532,1,0.689,focused exercise,composited,2.974,EEGMAT rest (focused) t=41.18,EEGMMIDB right fist open/close t=6.75
+156.5,40.647,29.317,52.252,1,24.952,1,0.708,focused exercise,composited,2.431,EEGMAT rest (focused) t=41.43,EEGMMIDB right fist open/close t=7.0
+156.75,38.94,27.771,50.388,1,20.556,1,0.694,focused exercise,composited,2.035,EEGMAT rest (focused) t=41.68,EEGMMIDB right fist open/close t=7.25
+157.0,37.81,26.509,49.159,0,28.348,1,0.71,focused exercise,composited,1.394,EEGMAT rest (focused) t=41.93,EEGMMIDB right fist open/close t=7.5
+157.25,37.115,25.703,48.657,0,39.292,1,0.789,focused exercise,composited,1.282,EEGMAT rest (focused) t=42.18,EEGMMIDB right fist open/close t=7.75
+157.5,35.097,23.52,46.621,0,40.038,1,0.801,focused exercise,composited,1.292,EEGMAT rest (focused) t=42.42,EEGMMIDB right fist open/close t=8.0
+157.75,34.387,22.665,45.987,0,39.591,1,0.855,focused exercise,composited,1.402,EEGMAT rest (focused) t=42.67,EEGMMIDB rest t=8.25
+158.0,33.101,21.243,45.097,0,39.127,1,0.839,focused exercise,composited,2.705,EEGMAT rest (focused) t=42.92,EEGMMIDB rest t=8.5
+158.25,33.058,21.072,45.182,0,41.257,1,0.855,focused exercise,composited,2.243,EEGMAT rest (focused) t=43.17,EEGMMIDB rest t=8.75
+158.5,33.773,21.942,45.724,0,51.281,1,0.849,focused exercise,composited,2.36,EEGMAT rest (focused) t=43.42,EEGMMIDB rest t=9.0
+158.75,35.657,23.996,47.728,0,54.232,1,0.845,focused exercise,composited,1.944,EEGMAT rest (focused) t=43.66,EEGMMIDB rest t=9.25
+159.0,38.345,26.642,50.64,1,60.929,1,0.854,focused exercise,composited,1.387,EEGMAT rest (focused) t=43.91,EEGMMIDB rest t=9.5
+159.25,42.218,30.602,54.621,1,67.007,1,0.815,focused exercise,composited,1.481,EEGMAT rest (focused) t=44.16,EEGMMIDB rest t=9.75
+159.5,45.785,34.238,58.531,1,67.765,1,0.846,focused exercise,composited,1.363,EEGMAT rest (focused) t=44.41,EEGMMIDB rest t=10.0
+159.75,49.734,37.935,62.792,1,67.943,1,0.842,focused exercise,composited,1.351,EEGMAT rest (focused) t=44.66,EEGMMIDB rest t=10.25
+160.0,52.845,40.894,66.235,1,65.682,1,0.862,focused exercise,composited,1.342,EEGMAT rest (focused) t=44.9,EEGMMIDB rest t=10.5
+160.25,54.514,42.324,67.844,1,59.32,1,0.911,focused exercise,composited,1.325,EEGMAT rest (focused) t=45.15,EEGMMIDB rest t=10.75
+160.5,55.932,43.567,69.389,1,57.046,1,0.923,focused exercise,composited,1.315,EEGMAT rest (focused) t=45.4,EEGMMIDB rest t=11.0
+160.75,56.703,44.31,70.411,1,48.849,1,0.941,focused exercise,composited,2.209,EEGMAT rest (focused) t=45.65,EEGMMIDB rest t=11.25
+161.0,57.862,45.229,71.754,1,53.033,1,0.949,focused exercise,composited,2.221,EEGMAT rest (focused) t=45.9,EEGMMIDB rest t=11.5
+161.25,58.119,45.402,72.3,1,44.345,1,0.935,focused exercise,composited,2.203,EEGMAT rest (focused) t=46.14,EEGMMIDB rest t=11.75
+161.5,57.864,44.89,72.46,1,48.215,1,0.933,focused exercise,composited,1.921,EEGMAT rest (focused) t=46.39,EEGMMIDB rest t=12.0
+161.75,56.643,43.453,71.603,1,39.583,1,0.921,focused exercise,composited,1.468,EEGMAT rest (focused) t=46.64,EEGMMIDB rest t=12.25
+162.0,54.342,40.946,69.578,1,33.317,1,0.92,focused exercise,composited,1.327,EEGMAT rest (focused) t=46.89,EEGMMIDB left fist open/close t=12.5
+162.25,52.104,38.432,67.642,1,40.148,1,0.937,focused exercise,composited,1.266,EEGMAT rest (focused) t=47.14,EEGMMIDB left fist open/close t=12.75
+162.5,49.688,35.855,65.322,1,38.776,1,0.942,focused exercise,composited,1.353,EEGMAT rest (focused) t=47.38,EEGMMIDB left fist open/close t=13.0
+162.75,47.923,34.244,63.527,1,46.766,1,0.965,focused exercise,composited,1.361,EEGMAT rest (focused) t=47.63,EEGMMIDB left fist open/close t=13.25
+163.0,45.781,32.35,61.368,1,39.974,1,0.976,focused exercise,composited,1.964,EEGMAT rest (focused) t=47.88,EEGMMIDB left fist open/close t=13.5
+163.25,45.287,32.065,60.86,1,53.389,1,0.982,focused exercise,composited,2.395,EEGMAT rest (focused) t=48.13,EEGMMIDB left fist open/close t=13.75
+163.5,46.207,33.316,61.637,1,68.091,1,0.99,focused exercise,composited,1.96,EEGMAT rest (focused) t=48.38,EEGMMIDB left fist open/close t=14.0
+163.75,47.511,34.679,62.616,1,64.499,1,0.986,focused exercise,composited,1.362,EEGMAT rest (focused) t=48.62,EEGMMIDB left fist open/close t=14.25
+164.0,48.265,35.672,63.093,1,62.078,1,0.983,focused exercise,composited,1.334,EEGMAT rest (focused) t=48.87,EEGMMIDB left fist open/close t=14.5
+164.25,49.979,37.303,64.604,1,64.912,1,0.943,focused exercise,composited,1.334,EEGMAT rest (focused) t=49.12,EEGMMIDB left fist open/close t=14.75
+164.5,51.366,38.599,65.897,1,64.854,1,0.936,focused exercise,composited,1.34,EEGMAT rest (focused) t=49.37,EEGMMIDB left fist open/close t=15.0
+164.75,53.048,40.269,67.633,1,59.772,1,0.923,focused exercise,composited,1.366,EEGMAT rest (focused) t=49.62,EEGMMIDB left fist open/close t=15.25
+165.0,55.311,42.694,69.931,1,60.472,1,0.918,focused exercise,composited,1.344,EEGMAT rest (focused) t=49.86,EEGMMIDB left fist open/close t=15.5
+165.25,56.862,44.445,71.523,1,58.763,1,0.943,focused exercise,composited,1.572,EEGMAT rest (focused) t=50.11,EEGMMIDB left fist open/close t=15.75
+165.5,58.081,45.608,72.701,1,53.401,1,0.943,focused exercise,composited,2.392,EEGMAT rest (focused) t=50.36,EEGMMIDB left fist open/close t=16.0
+165.75,57.793,45.273,72.305,1,43.309,1,0.945,focused exercise,composited,2.38,EEGMAT rest (focused) t=50.61,EEGMMIDB left fist open/close t=16.25
+166.0,57.748,45.103,71.963,1,39.44,1,0.81,focused exercise,composited,2.114,EEGMAT rest (focused) t=50.86,EEGMMIDB rest t=16.5
+166.25,56.928,44.587,70.97,1,43.551,1,0.721,focused exercise,composited,1.405,EEGMAT rest (focused) t=51.1,EEGMMIDB rest t=16.75
+166.5,53.922,41.551,67.646,1,32.012,1,0.656,focused exercise,composited,1.346,EEGMAT rest (focused) t=51.35,EEGMMIDB rest t=17.0
+166.75,52.073,39.886,65.706,1,42.316,1,0.626,focused exercise,composited,1.425,EEGMAT rest (focused) t=51.6,EEGMMIDB rest t=17.25
+167.0,50.823,38.738,64.222,1,47.069,1,0.749,focused exercise,composited,1.371,EEGMAT rest (focused) t=51.85,EEGMMIDB rest t=17.5
+167.25,50.62,38.68,63.678,1,62.478,1,0.846,focused exercise,composited,1.549,EEGMAT rest (focused) t=52.1,EEGMMIDB rest t=17.75
+167.5,50.139,38.358,62.991,1,59.088,1,0.901,focused exercise,composited,1.957,EEGMAT rest (focused) t=52.34,EEGMMIDB rest t=18.0
+167.75,50.642,38.995,63.084,1,65.803,1,0.939,focused exercise,composited,3.084,EEGMAT rest (focused) t=52.59,EEGMMIDB rest t=18.25
+168.0,51.576,40.129,63.691,1,71.679,1,0.947,focused exercise,composited,2.227,EEGMAT rest (focused) t=52.84,EEGMMIDB rest t=18.5
+168.25,52.305,40.914,64.118,1,67.514,1,0.947,focused exercise,composited,2.285,EEGMAT rest (focused) t=53.09,EEGMMIDB rest t=18.75
+168.5,52.731,41.465,64.426,1,58.515,1,0.937,focused exercise,composited,2.277,EEGMAT rest (focused) t=53.34,EEGMMIDB rest t=19.0
+168.75,53.601,42.513,65.21,1,53.751,1,0.894,focused exercise,composited,2.11,EEGMAT rest (focused) t=53.58,EEGMMIDB rest t=19.25
+169.0,54.244,43.279,65.83,1,47.157,1,0.803,focused exercise,composited,1.939,EEGMAT rest (focused) t=53.83,EEGMMIDB rest t=19.5
+169.25,55.823,44.406,67.59,1,62.492,1,0.663,focused exercise,composited,1.486,EEGMAT rest (focused) t=54.08,EEGMMIDB rest t=19.75
+169.5,57.851,46.195,70.151,1,56.354,0,0.449,focused exercise,composited,1.577,EEGMAT rest (focused) t=54.33,EEGMMIDB rest t=20.0
+169.75,57.27,45.342,69.963,1,35.341,0,0.257,focused exercise,composited,1.368,EEGMAT rest (focused) t=54.58,EEGMMIDB rest t=20.25
+170.0,56.863,44.86,69.808,1,42.185,0,0.131,focused exercise,composited,2.433,EEGMAT rest (focused) t=54.82,EEGMMIDB left fist open/close t=20.5
+170.25,54.168,41.954,67.304,1,30.141,0,0.055,focused exercise,composited,2.38,EEGMAT rest (focused) t=55.07,EEGMMIDB left fist open/close t=20.75
+170.5,52.945,40.756,66.431,1,44.412,0,0.082,focused exercise,composited,2.096,EEGMAT rest (focused) t=55.32,EEGMMIDB left fist open/close t=21.0
+170.75,49.015,36.769,62.378,1,18.639,0,0.158,focused exercise,composited,1.451,EEGMAT rest (focused) t=55.57,EEGMMIDB left fist open/close t=21.25
+171.0,45.549,33.12,58.983,1,30.085,0,0.286,focused exercise,composited,1.332,EEGMAT rest (focused) t=55.82,EEGMMIDB left fist open/close t=21.5
+171.25,43.654,31.123,57.144,1,44.776,0,0.485,focused exercise,composited,1.393,EEGMAT rest (focused) t=56.06,EEGMMIDB left fist open/close t=21.75
+171.5,43.836,31.506,57.05,1,60.701,1,0.667,focused exercise,composited,2.121,EEGMAT rest (focused) t=56.31,EEGMMIDB left fist open/close t=22.0
+171.75,44.992,32.766,58.205,1,67.624,1,0.804,focused exercise,composited,2.021,EEGMAT rest (focused) t=56.56,EEGMMIDB left fist open/close t=22.25
+172.0,45.807,33.623,58.992,1,56.933,1,0.864,focused exercise,composited,2.197,EEGMAT rest (focused) t=56.81,EEGMMIDB left fist open/close t=22.5
+172.25,45.849,34.053,58.773,1,62.992,1,0.855,focused exercise,composited,2.274,EEGMAT rest (focused) t=57.06,EEGMMIDB left fist open/close t=22.75
+172.5,46.503,34.964,59.103,1,64.21,1,0.885,focused exercise,composited,2.424,EEGMAT rest (focused) t=57.3,EEGMMIDB left fist open/close t=23.0
+172.75,47.949,36.417,60.052,1,52.695,1,0.91,focused exercise,composited,2.305,EEGMAT rest (focused) t=57.55,EEGMMIDB left fist open/close t=23.25
+173.0,48.571,37.031,60.354,1,49.645,1,0.947,focused exercise,composited,1.879,EEGMAT rest (focused) t=57.8,EEGMMIDB left fist open/close t=23.5
+173.25,50.55,39.159,62.11,1,53.886,1,0.981,focused exercise,composited,1.402,EEGMAT rest (focused) t=58.05,EEGMMIDB left fist open/close t=23.75
+173.5,51.771,40.395,62.889,1,59.062,1,0.983,focused exercise,composited,1.32,EEGMAT rest (focused) t=58.3,EEGMMIDB left fist open/close t=24.0
+173.75,56.101,44.778,67.393,1,70.603,1,0.985,focused exercise,composited,1.651,EEGMAT rest (focused) t=58.54,EEGMMIDB left fist open/close t=24.25
+174.0,58.726,47.454,69.919,1,61.58,1,0.973,focused exercise,composited,1.783,EEGMAT rest (focused) t=58.79,EEGMMIDB left fist open/close t=24.5
+174.25,59.876,48.612,71.002,1,58.581,1,0.956,focused exercise,composited,3.549,EEGMAT rest (focused) t=59.04,EEGMMIDB rest t=24.75
+174.5,59.725,48.31,71.112,1,58.884,1,0.946,focused exercise,composited,3.68,EEGMAT rest (focused) t=59.29,EEGMMIDB rest t=25.0
+174.75,59.573,47.891,71.102,1,65.803,1,0.914,focused exercise,composited,2.107,EEGMAT rest (focused) t=59.54,EEGMMIDB rest t=25.25
+175.0,60.74,48.985,72.637,1,70.936,1,0.925,focused exercise,composited,1.416,EEGMAT rest (focused) t=59.78,EEGMMIDB rest t=25.5
+175.25,60.912,48.887,73.094,1,65.064,1,0.933,focused exercise,composited,1.681,EEGMAT rest (focused) t=60.03,EEGMMIDB rest t=25.75
+175.5,61.319,49.309,73.751,1,69.094,1,0.926,focused exercise,composited,1.679,EEGMAT rest (focused) t=60.28,EEGMMIDB rest t=26.0
+175.75,62.77,51.043,75.678,0,70.107,1,0.91,focused exercise,composited,1.78,EEGMAT rest (focused) t=60.53,EEGMMIDB rest t=26.25
+176.0,64.853,53.216,78.147,0,74.636,1,0.882,focused exercise,composited,2.663,EEGMAT rest (focused) t=60.78,EEGMMIDB rest t=26.5
+176.25,65.72,54.265,79.18,0,64.294,1,0.77,focused exercise,composited,2.348,EEGMAT rest (focused) t=61.02,EEGMMIDB rest t=26.75
+176.5,65.317,53.857,78.762,0,54.224,1,0.617,focused exercise,composited,1.738,EEGMAT rest (focused) t=61.27,EEGMMIDB rest t=27.0
+176.75,62.875,51.304,76.398,0,41.297,0,0.471,focused exercise,composited,1.329,EEGMAT rest (focused) t=61.52,EEGMMIDB rest t=27.25
+177.0,59.272,47.421,73.225,1,18.35,0,0.311,focused exercise,composited,1.356,EEGMAT rest (focused) t=61.77,EEGMMIDB rest t=27.5
+177.25,40.838,29.457,52.863,1,41.903,0,0.271,focused exercise,composited,2.362,EEGMAT rest (focused) t=33.0,EEGMMIDB rest t=27.75
+177.5,40.617,29.157,52.843,1,36.78,0,0.309,focused exercise,composited,2.3,EEGMAT rest (focused) t=33.25,EEGMMIDB rest t=28.0
+177.75,40.68,29.219,53.215,1,38.755,0,0.44,focused exercise,composited,2.549,EEGMAT rest (focused) t=33.5,EEGMMIDB rest t=28.25
+178.0,39.696,28.056,52.186,1,34.175,1,0.572,focused exercise,composited,2.01,EEGMAT rest (focused) t=33.74,EEGMMIDB rest t=28.5
+178.25,39.297,27.466,52.016,1,38.599,1,0.689,focused exercise,composited,1.873,EEGMAT rest (focused) t=33.99,EEGMMIDB right fist open/close t=28.75
+178.5,37.719,25.707,50.326,1,28.431,1,0.748,focused exercise,composited,1.334,EEGMAT rest (focused) t=34.24,EEGMMIDB right fist open/close t=29.0
+178.75,36.81,24.608,49.23,0,31.331,1,0.677,focused exercise,composited,1.508,EEGMAT rest (focused) t=34.49,EEGMMIDB right fist open/close t=29.25
+179.0,36.574,24.315,49.162,0,43.742,1,0.555,focused exercise,composited,2.233,EEGMAT rest (focused) t=34.74,EEGMMIDB right fist open/close t=29.5
+179.25,37.449,25.282,50.033,1,44.86,0,0.419,focused exercise,composited,2.222,EEGMAT rest (focused) t=34.98,EEGMMIDB right fist open/close t=29.75
+179.5,38.967,26.891,51.51,1,55.547,0,0.398,focused exercise,composited,1.439,EEGMAT rest (focused) t=35.23,EEGMMIDB right fist open/close t=30.0
+179.75,41.391,29.528,53.917,1,58.903,0,0.423,focused exercise,composited,1.343,EEGMAT rest (focused) t=35.48,EEGMMIDB right fist open/close t=30.25
+180.0,43.575,31.697,56.102,1,69.873,1,0.581,focused exercise,composited,1.427,EEGMAT rest (focused) t=35.73,EEGMMIDB right fist open/close t=30.5

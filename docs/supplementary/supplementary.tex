@@ -1,0 +1,443 @@
+\documentclass[conference]{IEEEtran}
+% Supplementary Material for "Low-Channel EEG Attention Monitor for Active and
+% Passive Post-Stroke Hand Rehabilitation" (Group 10).
+% Compile with pdfLaTeX or LuaLaTeX (Overleaf default works). Figures in ./figures.
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Supplementary numbering: Section S-I, Fig. S1, Table S-I, Eq. (S1)
+\renewcommand{\thesection}{S-\Roman{section}}
+\renewcommand{\thesectiondis}{S-\Roman{section}.}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S-\Roman{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\auc}{\mathrm{AUC}}
+\newcommand{\uV}{\,$\mu$V}
+\definecolor{navy}{HTML}{0B5394}
+\definecolor{teal}{HTML}{0D7377}
+\definecolor{orng}{HTML}{E69138}
+\definecolor{tint}{HTML}{F8FAFC}
+
+\begin{document}
+
+\title{Supplementary Material: Low-Channel EEG Attention Monitor for Active and Passive Post-Stroke Hand Rehabilitation}
+
+\author{\IEEEauthorblockN{Suchir Kohli, Sean Hong, Risha Na, and Tanishq Agarwal}
+\IEEEauthorblockA{Department of Biomedical Engineering, Johns Hopkins University\\
+Neural and Rehabilitation Engineering}}
+
+\maketitle
+
+\begin{abstract}
+This supplement documents the methods and full results of the public-data validation summarized in the main paper. We describe the three datasets (EEGMAT, $n=36$; PhysioNet EEGMMIDB, $n=105$; Brandl \& Blankertz, $n=16$), preprocessing, the 9-feature attention score with shrinkage LDA, Platt calibration and bootstrap uncertainty, the movement indicator, and the pre-specified validation plan. The calibrated score separated rest from serial subtraction (median held-out AUC 0.74, $p<0.001$) with well-calibrated probabilities (ECE 0.04), and an 8-channel montage preserved movement decoding (0.812 vs.\ 0.836 with 64 channels). Controls showed that EEGMAT rest and task recordings also differ in 30--45~Hz power, and that mild distraction during motor imagery was not detected by band power (AUC 0.51--0.55), ERD, or 8-channel covariance features once stimulus-driven effects were removed. A resampling analysis indicates that eight participants give 93\% power for the prospective $2\times2$ study. All code and result tables are openly available (Section~\ref{sec:code}).
+\end{abstract}
+
+\begin{IEEEkeywords}
+EEG, attention, shrinkage LDA, probability calibration, channel pruning, public datasets, motor imagery
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Overview and Analysis Plan}
+\label{sec:overview}
+No public dataset combines hand movement (active or passive) with an attention manipulation and EMG, so the main study's central test cannot be reproduced with existing data. We therefore validated each component of the pipeline on the public dataset best suited to it (Table~\ref{tab:datasets}): the attention score on EEGMAT, the movement indicator and channel pruning on EEGMMIDB, and the combination of motor task and distraction on Brandl \& Blankertz.
+
+The validation plan, including the success criteria, controls and the connectivity decision rule, was fixed before the final analyses were run. Deviations made during the analysis are reported where they occur. All analyses used a fixed random seed (42). Every number in this supplement is written automatically by the analysis scripts to \texttt{results/tables/final\_*.csv}.
+
+\begin{table*}[t]
+\centering
+\caption{Public datasets, their role in the validation, and their limitations}
+\label{tab:datasets}
+\small
+\begin{tabular}{@{}L{2.7cm}L{4.1cm}L{4.6cm}L{5.0cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Recording} & \textbf{Role} & \textbf{Limitations} \\
+\midrule
+EEGMAT \cite{zyma2019,goldberger2000} ($n=36$) & 19 ch, 500~Hz, linked ears; rest (eyes closed, $\sim$180~s) then 60~s silent serial subtraction; ICA-cleaned by the authors & Attention score (Aim 1 proxy): rest = focused, arithmetic = distracted & Rest and task are separate recordings; no movement; task eye state not reported; no FCz/CP3/CP4 \\
+EEGMMIDB \cite{schalk2004,goldberger2000} ($n=105$) & 64 ch, 160~Hz; executed fist open/close (runs 3, 7, 11), $\sim$4.1~s per cue; run 1 eyes-open rest & Movement indicator, channel ladder, latency & No EMG and no attention manipulation; 4 subjects excluded (3 at 128~Hz, 1 with known bad annotations) \\
+Brandl \& Blankertz \cite{brandl2020} ($n=16$) & 63 ch, 1000~Hz, nose reference; left/right motor imagery (MI) under 5 secondary tasks and a clean condition, in shuffled 4-trial blocks & External test: distraction \emph{during} a motor task, exact 8-channel montage & Imagined, not executed, movement; eyes-closed and number-search conditions confounded by eye state and speech EMG \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =============================================================================
+\section{Preprocessing}
+\label{sec:prep}
+Preprocessing used MNE-Python \cite{gramfort2013} and is summarized in Table~\ref{tab:prep}. Each recording was notch-filtered at the local mains frequency, band-pass filtered at 1--40~Hz, resampled to a common rate, and cut into 2-s windows. Statistics used zero-phase filtering. The real-time replay and the demo used a causal fourth-order Butterworth band-pass plus an IIR notch with persistent filter state, so only past samples were used.
+
+Windows with an excessive peak-to-peak amplitude on the analysis channels were rejected. The planned fixed threshold of 150\uV{} was kept for EEGMAT. It rejected nearly every EEGMMIDB window (typical 2-s peak-to-peak: 200--400\uV{} after filtering), so EEGMMIDB and Brandl used a subject-adaptive threshold instead: reject a window if its peak-to-peak amplitude exceeds the subject's median plus $5\times$ the scaled median absolute deviation (MAD). No ICA or re-referencing was added. EEGMAT had already been cleaned by its authors, and ICA is impractical for a live 8-channel system. A copy of each recording high-passed at 1~Hz only (no low-pass) was kept for the high-frequency artifact controls.
+
+\begin{table}[t]
+\centering
+\caption{Preprocessing per dataset}
+\label{tab:prep}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{EEGMAT} & \textbf{EEGMMIDB} & \textbf{Brandl} \\
+\midrule
+Sampling (Hz) & 500$\to$250 & 160 & 1000$\to$250 \\
+Notch (Hz) & 50 & 60 & 50, 100 \\
+Band-pass & 1--40~Hz & 1--40~Hz & 1--40~Hz \\
+Reference & linked ears & as recorded & nose \\
+Rejection & $>150$\uV{} & med.\,+\,5\,MAD & med.\,+\,5\,MAD \\
+Rejected & 320 windows & 281/13\,915 & 671/13\,814 \\
+Rest baseline & early rest & run 1 (eyes open) & eyes-open rest \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Attention Score and Movement Indicator}
+\label{sec:model}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.5mm and 3.2mm,
+  blk/.style={draw=navy, line width=0.7pt, rounded corners=2pt, fill=tint, align=center,
+              font=\footnotesize, minimum height=10mm, text width=21mm, inner sep=2pt},
+  key/.style={blk, draw=orng, fill=orng!12},
+  mov/.style={blk, draw=teal, fill=teal!8},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=navy!80}]
+\node[blk] (raw) {8-ch EEG\\(+ forearm EMG)};
+\node[blk, right=of raw] (filt) {Notch + 1--40~Hz\\causal IIR};
+\node[blk, right=of filt] (win) {2-s window\\every 0.25~s};
+\node[blk, right=of win] (rej) {Peak-to-peak\\rejection};
+\node[blk, right=of rej] (feat) {9 log band\\powers (Welch)};
+\node[blk, right=of feat] (z) {$z$-score to\\own rest};
+\node[key, below=7mm of z] (lda) {Shrinkage LDA\\$\times$50 bootstrap};
+\node[key, left=of lda] (platt) {Platt scaling\\$P(\text{focused})$};
+\node[key, left=of platt] (score) {Score $0$--$100$\\+ 10--90\% band};
+\node[key, left=of score] (disp) {3-s causal mean,\\\emph{uncertain} flag};
+\node[blk, left=of disp] (dash) {Therapist\\dashboard};
+\node[mov, left=of dash] (mvd) {Movement:\\8-ch $\theta/\mu/\beta$ sLDA};
+\node[mov, below=5mm of dash, text width=44mm] (emg) {Forearm EMG $<5\%$ MVC gate:\\active vs.\ passive mode (planned)};
+\draw[arr] (raw) -- (filt); \draw[arr] (filt) -- (win); \draw[arr] (win) -- (rej);
+\draw[arr] (rej) -- (feat); \draw[arr] (feat) -- (z); \draw[arr] (z) -- (lda);
+\draw[arr] (lda) -- (platt); \draw[arr] (platt) -- (score); \draw[arr] (score) -- (disp);
+\draw[arr] (disp) -- (dash); \draw[arr] (mvd) -- (dash);
+\draw[arr] (raw) -- node[right, font=\scriptsize, text=navy]{same windows} (mvd);
+\draw[arr] (emg) -- (dash);
+\end{tikzpicture}
+\caption{Real-time pipeline. Each 0.25-s update takes 4.6~ms on a 2014 laptop CPU (Section~\ref{sec:rt}). Orange: attention model. Teal: movement branch (shares the filtered, screened windows). The EMG gate is part of the planned study and was not tested on public data.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Features}
+For each 2-s window the Welch power spectral density \cite{welch1967} (1-s segments) gives the mean power $P_{c,b}$ at channel $c$ in band $b$. The score uses nine log band-power features from five electrodes:
+\begin{equation}
+\mathbf{x} = \big[\, \ell^{\theta}_{Fz},\ \ell^{\alpha}_{Pz},\ \ell^{\theta}_{Fz}-\ell^{\alpha}_{Pz},\ \ell^{\mu}_{C3,Cz,C4},\ \ell^{\beta}_{C3,Cz,C4} \,\big],
+\end{equation}
+where $\ell^{b}_{c}=\log P_{c,b}$, with $\theta$ = 4--8~Hz, $\alpha$ = 8--12~Hz, $\mu$ = 8--13~Hz and $\beta$ = 13--30~Hz. Frontal-midline theta rises and parietal alpha falls with task engagement \cite{klimesch1999,wang2018}. Sensorimotor mu and beta desynchronize during movement \cite{pfurtscheller1999}. Each feature is $z$-scored against the participant's own rest windows, $z_j=(x_j-\bar{x}_j^{\text{rest}})/s_j^{\text{rest}}$, which removes between-person differences in absolute power.
+
+\subsection{Classifier and calibration}
+Shrinkage LDA \cite{blankertz2011} projects $\mathbf{z}$ onto
+\begin{equation}
+\mathbf{w}=\hat{\Sigma}_{\lambda}^{-1}(\boldsymbol{\mu}_{F}-\boldsymbol{\mu}_{D}),\quad
+\hat{\Sigma}_{\lambda}=(1-\lambda)\hat{\Sigma}+\lambda\,\nu I,
+\end{equation}
+where $\boldsymbol{\mu}_{F}$ and $\boldsymbol{\mu}_{D}$ are the focused and distracted class means, $\nu$ is the mean eigenvalue of $\hat{\Sigma}$, and $\lambda$ is set analytically by the Ledoit--Wolf rule \cite{ledoit2004}. With only 30--120 training windows per person, shrinkage keeps the covariance estimate well conditioned. The projection $d=\mathbf{w}^{\top}\mathbf{z}+b$ is mapped to a probability by Platt scaling \cite{platt1999},
+\begin{equation}
+P(\text{focused}\mid d)=\frac{1}{1+\exp\left(-(A d+B)\right)},
+\end{equation}
+with $A,B$ fitted by logistic regression. The score is $100\times P$.
+
+\subsection{Uncertainty}
+We fit an ensemble of $K=50$ models \cite{efron1993}. Pre-training is bootstrapped over training subjects; calibration is block-bootstrapped over the participant's calibration windows. The displayed score is the ensemble mean, the band spans the 10th--90th percentiles, and a window is flagged \emph{uncertain} when the band contains 50. The display is a 3-s causal moving average, updated four times per second.
+
+\subsection{Three operating modes}
+\begin{itemize}
+\item \emph{Zero-shot:} sLDA and Platt fitted on the other participants only (leave-one-subject-out); no setup for a new person.
+\item \emph{Calibrated} (the proposed workflow): pre-trained $\mathbf{w}$ kept fixed; $A,B$ refitted on the participant's calibration data.
+\item \emph{Person-specific} (``subject-only'' in figures): sLDA and Platt fitted on the participant's calibration data only.
+\end{itemize}
+Calibration changes only $A$ and $B$, which leave the ranking of windows (and hence the AUC) almost unchanged. It mainly fixes the meaning of the score, so that a score of 70 corresponds to $\approx$70\% focused windows for that person.
+
+\subsection{Movement indicator}
+Log theta, mu and beta power on the 8 target channels (Fz, FCz, C3, Cz, C4, CP3, CP4, Pz), $z$-scored to rest, feed a shrinkage LDA that outputs $P(\text{moving})$. Training used equal class priors, because the default prior (about 2:1 movement:rest windows) inflated false alarms.
+
+% =============================================================================
+\section{Validation Design}
+\label{sec:design}
+
+\subsection{EEGMAT splits}
+For each participant the \emph{focused} segment is the last 62~s of the rest recording (closest in time to the task) and the \emph{distracted} segment is the 62-s task recording. The earlier rest is a label-free baseline for $z$-scoring. The last 50\% of each segment is a fixed test set, with a 2-s gap before it. Calibration used 15, 30 or 48\% of each segment, i.e.\ all data before the gap. Training windows overlap (0.5-s step, $\approx$4$\times$ more samples), while test windows do not (2-s step), so test statistics are not inflated.
+
+\subsection{Metrics and statistics}
+The primary metric is the per-participant held-out AUC, with a 95\% block-bootstrap CI. Group significance used a sign-flip randomization test of $\auc-0.5$ across participants (10\,000 flips) \cite{nichols2002} plus a Wilcoxon signed-rank test. A within-participant label permutation is invalid here, because each participant has exactly one rest and one task recording. Planned group tests were Holm-corrected \cite{holm1979}. Probability calibration was assessed with the expected calibration error (ECE, 10 bins) \cite{guo2017},
+\begin{equation}
+\mathrm{ECE}=\sum_{m=1}^{10}\frac{|B_m|}{N}\,\big|\,\mathrm{acc}(B_m)-\mathrm{conf}(B_m)\,\big|,
+\end{equation}
+together with the Brier score and the accuracy of narrow-band vs.\ wide-band windows.
+
+\subsection{Controls}
+\begin{itemize}
+\item \emph{Drift:} the same pipeline trained to separate early from late rest.
+\item \emph{High-frequency artifact:} 30--45~Hz power on all channels \cite{goncharova2003}.
+\item \emph{Gain:} relative (total-power-normalized) band power.
+\item \emph{Eye state:} a model without alpha features, plus the occipital alpha change.
+\item \emph{Pope's index:} $\beta/(\alpha+\theta)$ \cite{pope1995} used directly as a score.
+\item \emph{Validity:} score drop vs.\ number of subtractions.
+\item \emph{Group/year:} good vs.\ poor counters and recording year (OLS).
+\end{itemize}
+
+\subsection{Connectivity add-ons}
+Four candidates were added to the core features and tested under a fixed rule: $\theta/\alpha$ wPLI \cite{vinck2011} and imaginary coherence \cite{nolte2004} for Fz--C3, Fz--C4 and Fz--Pz; partial directed coherence (PDC) \cite{baccala2001} from an MVAR model on Fz, C3, Cz, C4 and Pz (4-s windows, BIC order $\le 10$); and Fz alpha. A candidate was kept only if it improved calibrated EEGMAT AUC (paired Wilcoxon, Holm over the four candidates) \emph{and} did not lower AUC on Brandl.
+
+\subsection{Channel ladders}
+Channel sets were removed in a fixed, region-based order to avoid overfitting a data-driven selection to few subjects: EEGMAT 19$\to$9$\to$5$\to$4$\to$2 (EEGMAT has no FCz/CP3/CP4, so a symmetric 9-channel set replaces the exact 8); Brandl and EEGMMIDB full$\to$16$\to$8$\to$5$\to$4$\to$2. Each set used the same per-channel log $\theta/\alpha/\beta$ power with person-specific sLDA, compared with 50 random sets of the same size. Success criterion: within 0.05 AUC of the full cap and above the random-set median \cite{sannelli2010}.
+
+\subsection{Movement, external and real-time tests}
+\begin{itemize}
+\item \emph{Movement (EEGMMIDB):} leave-one-run-out (3 runs) with a continuous causal replay of the held-out run. Measures: window AUC, false-alarm rate at rest, cue-locked $P(\text{moving})$, and an EMG-proxy null model (45--57~Hz, peripheral channels).
+\item \emph{External test (Brandl):} two 2-s windows per trial, ending 2.5 and 4.5~s after the cue. Blocks are split in time order: first half for calibration, second half for testing. The EEGMAT model is used zero-shot ($z$-scored to Brandl eyes-open rest), calibrated, and person-specific, against a 55--95~Hz EMG proxy.
+\item \emph{Real-time:} per-update compute time on replayed data.
+\end{itemize}
+
+\subsection{Sample size for the prospective study}
+For $N=4$--12, per-participant EEGMAT AUCs (calibrated and person-specific) were resampled with replacement 2\,000 times, and the power of the sign-flip group test ($p<0.05$, 999 flips) was estimated. The probability that $\ge75\%$ of participants reach AUC $\ge0.70$ (the Aim~1 criterion) was computed from the binomial distribution, using the observed fraction of participants above 0.70 (20/36 calibrated, 27/36 person-specific).
+
+% =============================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig_final_attention.pdf}
+\caption{Attention score on EEGMAT ($n=36$). (a) Held-out AUC vs.\ amount of calibration data (median, IQR). (b) Per-participant calibrated AUC with 95\% block-bootstrap CIs. (c) Reliability diagram (ECE 0.04). (d) Controls: drift is at chance and Pope's index runs backwards, but 30--45~Hz power alone separates rest from task. (e) Online replay of the typical participant (median AUC, S09) with the 10--90\% band. (f) No difference between good and poor counters.}
+\label{fig:attention}
+\end{figure*}
+
+\subsection{Attention score on EEGMAT}
+All three modes separated rest from serial subtraction on the held-out half (Table~\ref{tab:attn}, Fig.~\ref{fig:attention}; all Holm $p<0.001$). Pre-training alone already reached the 0.70 target at the median. Calibration added little AUC but produced well-calibrated probabilities. The person-specific model was best once $\ge$30\% of each recording was available. Narrow-band windows were more accurate than wide-band windows for the calibrated model (70\% vs.\ 60\%). The zero-shot model showed no such difference (64\% vs.\ 65\%), so the band is informative only after calibration. More than half of all 2-s windows were flagged \emph{uncertain} (54\%), which reflects how weak the evidence in a single window is and argues for displaying trends.
+
+\begin{table}[t]
+\centering
+\caption{EEGMAT held-out AUC (last 50\% of each recording, $n=36$)}
+\label{tab:attn}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Mode (calibration)} & \textbf{Median} & \textbf{IQR} & $\boldsymbol{\ge0.70}$ & \textbf{ECE} \\
+\midrule
+Zero-shot (0\%) & 0.72 & 0.59--0.82 & 19/36 & 0.044 \\
+Calibrated (15\%) & 0.69 & 0.53--0.81 & 18/36 & -- \\
+Calibrated (30\%) & 0.73 & 0.55--0.83 & 20/36 & -- \\
+\textbf{Calibrated (48\%)} & \textbf{0.74} & \textbf{0.61--0.83} & \textbf{20/36} & \textbf{0.042} \\
+Person-specific (30\%) & 0.78 & 0.62--0.89 & 23/36 & -- \\
+Person-specific (48\%) & 0.80 & 0.72--0.85 & 27/36 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The controls (Table~\ref{tab:controls}) bound how far the EEGMAT result can be read as attention. The score is not explained by slow drift within a recording, by a global gain change, or by alpha (eye state) alone. However, 30--45~Hz power alone separated rest from task perfectly. Because rest and task are separate recordings, part of the separation may reflect muscle tension during arithmetic or recording-level differences \cite{goncharova2003}. The score drop did not track arithmetic performance ($\rho=0.09$). AUC did not differ between good and poor counters (0.73 vs.\ 0.74, $p=0.93$), and neither did rest-state Fz theta or Pz alpha. Recording year predicted AUC (2012: $p=0.002$), a minor batch effect. Excluding the 2012 recordings or the poor counters from pre-training did not change zero-shot AUC ($p=0.28$ and $0.61$).
+
+\begin{table}[t]
+\centering
+\caption{EEGMAT controls (median AUC; $>0.5$ = separates the classes)}
+\label{tab:controls}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{3.9cm}cL{2.4cm}@{}}
+\toprule
+\textbf{Control} & \textbf{AUC} & \textbf{Reading} \\
+\midrule
+Shuffled labels & 0.53 & no leakage \\
+Early vs.\ late rest (drift) & 0.52 & no within-recording drift \\
+Relative power (gain-free) & 0.69 & not a gain change \\
+No alpha features & 0.70 & not eye state alone \\
+Pope's $\beta/(\alpha+\theta)$ & 0.35 & runs backwards \\
+\rowcolor{orng!15} 30--45~Hz power only & 1.00 & recording-level confound \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Connectivity add-ons}
+Fz alpha, wPLI and imaginary coherence did not improve the score (median $\Delta\auc$ 0.000, 0.000 and $-0.009$; Holm $p\ge0.74$). PDC raised calibrated EEGMAT AUC to 0.92 ($\Delta=+0.115$, Holm $p<0.001$) and formally passed the rule. Its gain, however, matched the recording-level confound: core+PDC separated rest from task perfectly (person-specific AUC 1.00) but not early from late rest in the same recording (0.56, n.s.), and its gain on Brandl was small ($+0.025$). PDC was therefore not added to the main or demo model and remains a candidate for the prospective study.
+
+\subsection{Channel pruning}
+For movement decoding, the exact 8-channel montage reached 0.812 vs.\ 0.836 with all 64 channels ($\Delta=-0.024$) and beat random 8-channel sets (0.767); every region-based set beat random sets of its size (Fig.~\ref{fig:ladders}c). For attention, the EEGMAT ladder did not meet the criterion (9 channels 0.92 vs.\ 19 channels 1.00), and random sets beat the region-based sets. This is expected if peripheral channels capture the recording-level high-frequency difference best, so EEGMAT is not an informative test of the attention montage. On Brandl every set was near chance (8 channels 0.54 vs.\ 63 channels 0.57). Attention-channel pruning therefore remains Aim~2 of the prospective study.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig_final_ladders.pdf}
+\caption{Channel ladders (person-specific sLDA, per-channel log band power; dotted: median of 50 random sets, shaded IQR; vertical line: 8- or 9-channel target). (a) Attention on EEGMAT. (b) Attention on Brandl. (c) Movement on EEGMMIDB: 8 channels stay within 0.05 AUC of 64 and beat random sets.}
+\label{fig:ladders}
+\end{figure*}
+
+\subsection{Movement indicator}
+In the causal replay of held-out runs ($n=105$), window AUC was 0.80 (IQR 0.72--0.89; 0.81 with 1-s smoothing) and balanced accuracy 0.71. 98.8\% of movements were flagged within the movement period plus 1~s. The detector falsely reported movement in 32\% of rest windows (30\% smoothed). Cue-locked mean $P(\text{moving})$ crossed 0.5 about 1.5~s after the cue, roughly the length of the 2-s window (Fig.~\ref{fig:movement}). The EMG-proxy model reached only 0.60, so the detector is not mainly reading muscle activity. For deployment, the planned EMG band or a robot's position sensor would take over movement-mode detection.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/Fig_final_movement.pdf}
+\caption{Movement indicator on EEGMMIDB. (a) Causal replay of a held-out run (S016, AUC equal to the group median). (b) Cue-locked $P(\text{moving})$ over all 4\,732 movements (mean, IQR).}
+\label{fig:movement}
+\end{figure*}
+
+\subsection{External test: distraction during motor imagery}
+On Brandl, the band-power score did not detect the three mild distractors (Fig.~\ref{fig:brandl}, Table~\ref{tab:brandl}). No participant reached 0.70, and no calibrated effect survived Holm correction. The EEGMAT model did not transfer zero-shot (0.47--0.52). The two confound conditions behaved as predicted: eye closure inverted the zero-shot score (0.21), because high alpha reads as ``focused'', and number search was detectable but equally well explained by the EMG proxy (0.98). Training on Brandl itself (leave-one-participant-out) was significantly above chance but far from 0.70 (news 0.57, flicker 0.56, stimulation 0.54), and it failed on EEGMAT (0.45 vs.\ 0.72 for the EEGMAT-trained model). The two datasets therefore carry different ``distraction'' signatures. The score detects sustained cognitive load, not mild, interleaved distraction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/Fig_final_brandl.pdf}
+\caption{External test on Brandl \& Blankertz ($n=16$): held-out AUC, clean vs.\ distracted motor imagery. ``Vibration'' is the vibro-tactile stimulation condition. The three mild distractors are near chance for all models. Eyes-closed and number-search conditions are confounded by eye state and speech EMG.}
+\label{fig:brandl}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Brandl held-out AUC (median, $n=16$)}
+\label{tab:brandl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Distractor} & \textbf{Zero-shot} & \textbf{Calibrated} & \textbf{Person} & \textbf{EMG proxy} \\
+\midrule
+News & 0.47 & 0.52 & 0.54 & 0.54 \\
+Flicker & 0.47 & 0.54 & 0.55 & 0.51 \\
+Stimulation & 0.52 & 0.52 & 0.51 & 0.60 \\
+\midrule
+Eyes closed$^\dagger$ & 0.21 & 0.79 & 0.90 & 0.89 \\
+Number search$^\dagger$ & 0.73 & 0.78 & 0.96 & 0.98 \\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize $^\dagger$Known confound (eye state; speech/EMG), reported separately.}
+\end{tabular}
+\end{table}
+
+\subsection{Event-related and covariance features for mild distraction}
+Because band power missed the mild distractors, we tested two feature families sensitive to the motor task (Fig.~\ref{fig:mild}a): ERD, the log power ratio of the MI window (0.5--4.5~s) to the pre-cue window ($-1.5$--0~s) at C3/Cz/C4 after a common average over the 8 target channels \cite{pfurtscheller1999}; and Riemannian tangent-space features of 8--30~Hz covariance (OAS estimator, logistic regression) \cite{barachant2012} on 8 or 63 channels. As a sanity check, the Riemannian pipeline decoded left vs.\ right MI on clean trials (AUC 0.69 with 8 channels, 0.70 with 63). Of 6\,907 trials, 197 were rejected.
+
+ERD did not change under any mild distractor, and an ERD-based LDA stayed at chance (0.51--0.54, Holm $p=0.26$). Riemannian features detected flicker and stimulation, especially with 63 channels (0.88 and 0.93). These detections are explained by the stimulus itself rather than attention, because they were also present \emph{before} the cue. The flicker video adds a 20~Hz steady-state visual response \cite{norcia2015} (+5.7~dB occipital, +1.6~dB on the 8 target channels, 16/16 participants). Vibro-tactile stimulation lowers baseline mu (13/16 participants, Holm $p=0.002$) and raises 30--40~Hz power. News, the only distractor without rhythmic sensory input, gave a weak, movement-specific effect: 0.57 with 8 channels ($p=0.004$) and 0.64 with 63 channels during MI, with the pre-cue window at chance. None of these methods reliably detects mild distraction at 8 channels. The covariance result motivates testing Riemannian features in the prospective study as the planned alternative if band power fails during passive movement.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/Fig_final_mild_power.pdf}
+\caption{(a) Mild distraction during motor imagery (Brandl, $n=16$; median, IQR). Hatched bars use the pre-cue window, before any imagery: detections that persist there (flicker, stimulation) come from the stimulus, not attention. Only news shows a movement-specific effect. (b) Sample size for the prospective study, from resampled EEGMAT AUCs: power of the group test (solid) and probability that $\ge$75\% of participants reach AUC 0.70 (dashed).}
+\label{fig:mild}
+\end{figure*}
+
+\subsection{Real-time performance}
+\label{sec:rt}
+On replayed data, one update took a median of 2.1~ms for the attention score (5 channels, 50-model ensemble; p95 3.8~ms) and 2.6~ms for the movement indicator (8 channels; p95 5.9~ms), $\approx$4.6~ms per 0.25-s update in total. This is more than $10\times$ inside the 50-ms budget, on a 2014 laptop CPU (Intel Core i5-4310U, Python). Vectorizing the ensemble prediction into one matrix product (identical outputs, difference $<10^{-13}$) reduced the update time from $\approx$98~ms. In the demo replay of the typical participant (S09), the mean score was $\approx$49 during rest vs.\ $\approx$38 during arithmetic (test AUC 0.735).
+
+\subsection{Sample size}
+With $N=4$, a sign-flip group test cannot reach $p<0.05$: the smallest attainable $p$ is $1/2^4=0.0625$, and the estimated power was 2\% (Fig.~\ref{fig:mild}b). With $N=8$ and person-specific calibration ($\approx$30~s per condition), the power of the group test was 0.93, and the probability that at least 6/8 participants reach AUC 0.70 was 0.68. The calibrated model needs more participants (power 0.81 at $N=8$). We therefore plan to record eight participants with person-specific calibration.
+
+% =============================================================================
+\section{Implications for the Specific Aims}
+\label{sec:aims}
+
+\begin{table}[t]
+\centering
+\caption{Public-data evidence for each aim (Aim 1: AUC $\ge$0.70 in $\ge$75\% of participants, $<$50~ms; Aim 2: 8 channels within 0.05 AUC of the full cap)}
+\label{tab:aims}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.95cm}L{3.55cm}L{3.45cm}@{}}
+\toprule
+\textbf{Aim} & \textbf{Public-data evidence} & \textbf{Status} \\
+\midrule
+Aim 1 & EEGMAT median 0.74 (20/36 $\ge$0.70); ECE 0.04; 4.6~ms & Met on a movement-free proxy, with recording confound. Not met for mild distraction (Brandl). Passive movement untested \\
+\addlinespace
+Aim 2 & Movement 0.812 vs.\ 0.836, above random; attention ladder uninformative & Supported for motor features; open for attention features \\
+\addlinespace
+Explor. & Movement indicator 0.80; EMG proxy 0.60 & ERD-based active/passive classification untested \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:aims} summarizes the evidence for each aim. The public data establish that the pipeline runs end to end in real time and detects sustained cognitive load and hand movement with calibrated uncertainty. They cannot establish whether attention drift is detectable \emph{during} active and passive movement. That question requires the prospective study, which addresses the confounds identified here: focused and distracted blocks alternate within one continuous session (removing the separate-recording confound), fixation stays eyes-open (removing eye-state inversion), forearm EMG verifies passive relaxation (removing muscle-driven detection), and the distractor is sustained serial subtraction (the load the score is known to track).
+
+% =============================================================================
+\section{Limitations}
+\label{sec:limits}
+\begin{enumerate}
+\item EEGMAT rest (eyes closed) and task were recorded separately, so eye state and recording-level differences contribute to the separation.
+\item No public dataset contains passive movement, or attention and movement together.
+\item EMG was approximated by scalp high-frequency power. EEGMMIDB has no EMG channel.
+\item All participants were healthy adults. Stroke lesions alter sensorimotor rhythms, so a patient pilot is needed after the prospective study.
+\item For a typical person, the score sits near 50. Its probabilities are well calibrated, but a single 2-s window is weak evidence, so displays should emphasize trends and the uncertainty band.
+\item The movement indicator lags $\approx$1.5~s and false-alarms in $\approx$30\% of rest windows.
+\end{enumerate}
+
+% =============================================================================
+\section{Code and Data Availability}
+\label{sec:code}
+All analysis code, result tables, figures and demo streams are available at \url{https://github.com/<user>/<repository>} (replace with the final link). The pipeline uses Python 3.11 with MNE-Python 1.11 \cite{gramfort2013}, scikit-learn 1.9 \cite{pedregosa2011}, statsmodels 0.15 \cite{seabold2010} and pyRiemann 0.12. The repository's \texttt{README.md} contains the full decision log, including every deviation from the pre-specified plan. The datasets are public and must be downloaded from their sources \cite{zyma2019,schalk2004,goldberger2000,brandl2020}. Derived Brandl data are not redistributed, in line with its CC BY-NC-ND licence.
+
+% =============================================================================
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{zyma2019} I. Zyma \emph{et al.}, ``Electroencephalograms during mental arithmetic task performance,'' \emph{Data}, vol.~4, no.~1, p.~14, 2019.
+
+\bibitem{goldberger2000} A. L. Goldberger \emph{et al.}, ``PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals,'' \emph{Circulation}, vol.~101, no.~23, pp.~e215--e220, 2000.
+
+\bibitem{schalk2004} G. Schalk \emph{et al.}, ``BCI2000: A general-purpose brain-computer interface (BCI) system,'' \emph{IEEE Trans. Biomed. Eng.}, vol.~51, no.~6, pp.~1034--1043, 2004.
+
+\bibitem{brandl2020} S. Brandl and B. Blankertz, ``Motor imagery under distraction---An open access BCI dataset,'' \emph{Front. Neurosci.}, vol.~14, Art.~no.~566147, 2020.
+
+\bibitem{gramfort2013} A. Gramfort \emph{et al.}, ``MEG and EEG data analysis with MNE-Python,'' \emph{Front. Neurosci.}, vol.~7, Art.~no.~267, 2013.
+
+\bibitem{welch1967} P. D. Welch, ``The use of fast Fourier transform for the estimation of power spectra,'' \emph{IEEE Trans. Audio Electroacoust.}, vol.~15, no.~2, pp.~70--73, 1967.
+
+\bibitem{klimesch1999} W. Klimesch, ``EEG alpha and theta oscillations reflect cognitive and memory performance,'' \emph{Brain Res. Rev.}, vol.~29, no.~2--3, pp.~169--195, 1999.
+
+\bibitem{wang2018} Y.-K. Wang, T.-P. Jung, and C.-T. Lin, ``Theta and alpha oscillations in attentional interaction during distracted driving,'' \emph{Front. Behav. Neurosci.}, vol.~12, p.~3, 2018.
+
+\bibitem{pfurtscheller1999} G. Pfurtscheller and F. H. Lopes da Silva, ``Event-related EEG/MEG synchronization and desynchronization: Basic principles,'' \emph{Clin. Neurophysiol.}, vol.~110, no.~11, pp.~1842--1857, 1999.
+
+\bibitem{blankertz2011} B. Blankertz \emph{et al.}, ``Single-trial analysis and classification of ERP components---A tutorial,'' \emph{NeuroImage}, vol.~56, no.~2, pp.~814--825, 2011.
+
+\bibitem{ledoit2004} O. Ledoit and M. Wolf, ``A well-conditioned estimator for large-dimensional covariance matrices,'' \emph{J. Multivariate Anal.}, vol.~88, no.~2, pp.~365--411, 2004.
+
+\bibitem{platt1999} J. Platt, ``Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods,'' in \emph{Advances in Large Margin Classifiers}. Cambridge, MA, USA: MIT Press, 1999, pp.~61--74.
+
+\bibitem{efron1993} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York, NY, USA: Chapman \& Hall, 1993.
+
+\bibitem{nichols2002} T. E. Nichols and A. P. Holmes, ``Nonparametric permutation tests for functional neuroimaging: A primer with examples,'' \emph{Hum. Brain Mapp.}, vol.~15, no.~1, pp.~1--25, 2002.
+
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2, pp.~65--70, 1979.
+
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. 34th Int. Conf. Mach. Learn. (ICML)}, 2017, pp.~1321--1330.
+
+\bibitem{goncharova2003} I. I. Goncharova \emph{et al.}, ``EMG contamination of EEG: Spectral and topographical characteristics,'' \emph{Clin. Neurophysiol.}, vol.~114, no.~9, pp.~1580--1593, 2003.
+
+\bibitem{pope1995} A. T. Pope, E. H. Bogart, and D. S. Bartolome, ``Biocybernetic system evaluates indices of operator engagement in automated task,'' \emph{Biol. Psychol.}, vol.~40, no.~1--2, pp.~187--195, 1995.
+
+\bibitem{vinck2011} M. Vinck \emph{et al.}, ``An improved index of phase-synchronization for electrophysiological data in the presence of volume-conduction, noise and sample-size bias,'' \emph{NeuroImage}, vol.~55, no.~4, pp.~1548--1565, 2011.
+
+\bibitem{nolte2004} G. Nolte \emph{et al.}, ``Identifying true brain interaction from EEG data using the imaginary part of coherency,'' \emph{Clin. Neurophysiol.}, vol.~115, no.~10, pp.~2292--2307, 2004.
+
+\bibitem{baccala2001} L. A. Baccal\'a and K. Sameshima, ``Partial directed coherence: A new concept in neural structure determination,'' \emph{Biol. Cybern.}, vol.~84, no.~6, pp.~463--474, 2001.
+
+\bibitem{sannelli2010} C. Sannelli \emph{et al.}, ``On optimal channel configurations for SMR-based brain-computer interfaces,'' \emph{Brain Topogr.}, vol.~23, no.~2, pp.~186--193, 2010.
+
+\bibitem{barachant2012} A. Barachant, S. Bonnet, M. Congedo, and C. Jutten, ``Multiclass brain-computer interface classification by Riemannian geometry,'' \emph{IEEE Trans. Biomed. Eng.}, vol.~59, no.~4, pp.~920--928, 2012.
+
+\bibitem{norcia2015} A. M. Norcia, L. G. Appelbaum, J. M. Ales, B. R. Cottereau, and B. Rossion, ``The steady-state visual evoked potential in vision research: A review,'' \emph{J. Vis.}, vol.~15, no.~6, Art.~no.~4, 2015.
+
+\bibitem{pedregosa2011} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol.~12, pp.~2825--2830, 2011.
+
+\bibitem{seabold2010} S. Seabold and J. Perktold, ``Statsmodels: Econometric and statistical modeling with Python,'' in \emph{Proc. 9th Python Sci. Conf.}, 2010, pp.~92--96.
+
+\end{thebibliography}
+
+\end{document}

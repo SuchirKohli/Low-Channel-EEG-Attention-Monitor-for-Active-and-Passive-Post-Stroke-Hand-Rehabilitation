@@ -1,0 +1,17 @@
+# Raw data (download separately, see data/README.md)
+data/*
+!data/README.md
+!data/brandl_urls.txt
+# Derived caches (large; Brandl derivatives may not be redistributed)
+results/cache/
+results/log_*.txt
+# Python / OS / LaTeX clutter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz

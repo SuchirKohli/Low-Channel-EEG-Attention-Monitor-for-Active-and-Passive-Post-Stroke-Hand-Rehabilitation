@@ -1,0 +1,23 @@
+{
+ "attention": {
+  "subject": 9,
+  "auc_this_replay_test": 0.735481043173351,
+  "auc_group_median": 0.7355555555555555,
+  "latency_ms_median": 2.065826003672555,
+  "latency_ms_p95": 3.808887361083176
+ },
+ "attention_upper_quartile": {
+  "subject": 4,
+  "auc_this_replay_test": 0.8792461100153408,
+  "auc_group_median": 0.7355555555555555,
+  "latency_ms_median": 1.9004060013685375,
+  "latency_ms_p95": 3.5165821129339716
+ },
+ "movement": {
+  "subject": 16,
+  "auc_run3": 0.8041793056959893,
+  "auc_group_median": 0.8041793056959893,
+  "latency_ms_median": 2.5602464884286746,
+  "latency_ms_p95": 5.939122910785953
+ }
+}

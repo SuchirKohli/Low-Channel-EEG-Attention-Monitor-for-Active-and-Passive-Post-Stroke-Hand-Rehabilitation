@@ -1,0 +1,15 @@
+# Core analysis (versions used for the reported results; Python 3.11)
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.1
+matplotlib==3.11.2
+scikit-learn==1.9.1
+statsmodels==0.15.0
+mne==1.11.0
+pyriemann==0.12
+h5py==3.16.0
+joblib==1.6.0
+edfio==0.4.18
+# Optional: live LSL stream of the demo (final_05_demo_stream.py --live) and XDF loading
+pylsl==1.18.7
+pyxdf==1.18.0

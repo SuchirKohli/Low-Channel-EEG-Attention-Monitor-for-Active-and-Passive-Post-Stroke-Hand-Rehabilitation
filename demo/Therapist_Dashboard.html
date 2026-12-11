@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEG + EMG Engagement Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical bedside monitor, calm, readable from the back of a lecture room
+   IDEA: a rehab-gym patient monitor - live traces left, the verdict right
+   PICTURE: scrolling raw EEG/EMG traces + hand + one big state card and 0-100 gauge
+   COLOUR and TYPE: white/graphite ground; four state colours (green, amber, blue, red); Geist
+   LAYOUT: fixed 16:9 stage scaled to fit, so recordings and screenshots drop into slides */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#111316);--panel:light-dark(#ffffff,#1a1d21);--ink:light-dark(#15181c,#eceef1);--muted:light-dark(#646b75,#9aa1ab);--line:light-dark(#dfe2e7,#2c3036);--wash:light-dark(#f3f4f6,#22262b);--trace:light-dark(#2b3138,#d5d9df);
+--AF:#15803d;--AD:#c2700a;--PF:#2563eb;--PD:#c0262d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:light-dark(#cfd3d9,#07080a);color:var(--ink);font:16px/1.4 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{flex:none;width:1600px;height:900px;background:var(--bg);display:grid;grid-template-rows:60px minmax(0,1fr) 96px 26px;gap:12px;padding:20px 24px 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.pt{font-size:17px;font-weight:600;color:var(--muted);margin:0 0 6px;line-height:1.2;display:flex;justify-content:space-between;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{margin:0;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+h1 span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:5px;letter-spacing:0}
+.ctl{display:flex;gap:8px;align-items:center}
+.b{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:9px 13px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.b:focus-visible{outline:2px solid var(--PF);outline-offset:2px}
+.b i{width:10px;height:10px;border-radius:50%;display:block}
+.b.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.sc{font-size:13px;color:var(--muted);width:200px}
+.sc b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.bar{height:4px;background:var(--wash);border-radius:3px;margin-top:5px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--ink)}
+.hide .ctl,.hide footer .keys{visibility:hidden}
+</style>
+<header>
+  <h1>Rehab Engagement Monitor<span>EEG + EMG → movement mode × attention → therapist display</span></h1>
+  <div class="ctl" id="ctl">
+    <div class="sc" id="sc"><b>Scenario playing</b><span id="scn">1 / 4</span><div class="bar"><div id="scp"></div></div></div>
+    <button class="b" id="play">Pause</button>
+    <button class="b" data-s="AF"><i style="background:var(--AF)"></i>Active · Focused</button>
+    <button class="b" data-s="AD"><i style="background:var(--AD)"></i>Active · Distracted</button>
+    <button class="b" data-s="PF"><i style="background:var(--PF)"></i>Passive · Focused</button>
+    <button class="b" data-s="PD"><i style="background:var(--PD)"></i>Passive · Distracted</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 580px;gap:14px;min-height:0}
+#sig{display:flex;flex-direction:column}
+#sigc{position:relative;flex:1;min-height:0}
+#sigc canvas{position:absolute;inset:0;width:100%;height:100%}
+.right{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:12px;min-height:0}
+#state{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;border-width:2px;transition:border-color .4s}
+#hbox{display:flex;flex-direction:column;align-items:center;gap:4px}
+#hand{width:170px;height:170px}
+#hcap{font-size:13px;font-weight:600;color:var(--muted)}
+#slab{font-size:38px;font-weight:700;line-height:1.05;transition:color .4s}
+.rows{margin:10px 0 0;display:grid;gap:6px;font-size:16px}
+.rows div{display:flex;gap:10px}.rows dt{color:var(--muted);width:140px;margin:0}.rows dd{margin:0;font-weight:600}
+#mid{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center}
+.feat{display:grid;gap:9px}
+.f{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;font-size:14px}
+.f .tr{position:relative;height:12px;background:var(--wash);border-radius:6px}
+.f .fl{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--trace);width:0}
+.f .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted)}
+.f .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cap{font-size:13px;color:var(--muted);margin-top:6px}
+#resp{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#rh{font-size:24px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rd{font-size:15px;line-height:1.45;color:var(--muted);max-height:4.35em;overflow:hidden}
+#resp>*{flex-shrink:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.chip{font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--wash);color:var(--muted)}
+.chip.lit{color:#fff}
+</style>
+<main>
+  <section class="panel" id="sig">
+    <p class="pt"><span>Live signals · last 5 s</span><span id="clock">t = 0.0 s</span></p>
+    <div id="sigc"><canvas id="cv"></canvas></div>
+  </section>
+  <div class="right">
+    <section class="panel" id="state">
+      <div id="hbox">
+        <svg id="hand" viewBox="0 0 170 170" aria-label="Hand opening and closing">
+          <rect id="orth" x="12" y="8" width="146" height="158" rx="22" fill="none" stroke="var(--PF)" stroke-width="3" stroke-dasharray="7 6" opacity="0"/>
+          <rect x="68" y="128" width="40" height="40" rx="10" fill="var(--wash)" stroke="var(--muted)" stroke-width="2"/>
+          <g id="fing" stroke="var(--muted)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+          <rect x="54" y="78" width="66" height="62" rx="20" fill="var(--wash)" stroke="var(--muted)" stroke-width="2"/>
+          <g id="fingTop" stroke="var(--muted)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+        </svg>
+        <span id="hcap">—</span>
+      </div>
+      <div>
+        <p class="pt">Detected state</p>
+        <div id="slab">—</div>
+        <dl class="rows">
+          <div><dt>Movement mode</dt><dd id="mode">—</dd></div>
+          <div><dt>Attention</dt><dd id="att">—</dd></div>
+          <div><dt>Hand moved by</dt><dd id="by">—</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="panel" id="mid">
+      <div>
+        <p class="pt">Attention score</p>
+        <svg id="gauge" viewBox="0 0 230 140" width="230" height="140" aria-label="Attention score gauge"></svg>
+      </div>
+      <div>
+        <p class="pt"><span>Band power</span><span>% of rest baseline</span></p>
+        <div class="feat" id="feat"></div>
+        <div class="cap">EMG shown as % of max contraction; the line marks the 5% active / passive threshold.</div>
+      </div>
+    </section>
+    <section class="panel" id="resp">
+      <p class="pt">System response</p>
+      <div id="rh">—</div>
+      <div id="rd"></div>
+      <div class="chips" id="chips"></div>
+    </section>
+  </div>
+</main>
+
+<style>
+#tl{display:flex;flex-direction:column}
+#tlc{position:relative;flex:1}
+#tlc canvas{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="panel" id="tl">
+  <p class="pt"><span>Session timeline · last 60 s (what the therapist reviews afterwards)</span>
+    <span class="leg"><span><i style="background:var(--AF)"></i>Active · Focused</span><span><i style="background:var(--AD)"></i>Active · Distracted</span><span><i style="background:var(--PF)"></i>Passive · Focused</span><span><i style="background:var(--PD)"></i>Passive · Distracted</span></span></p>
+  <div id="tlc"><canvas id="tv"></canvas></div>
+</section>
+
+<style>
+footer{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);align-items:center}
+footer b{color:var(--ink);font-weight:600}
+</style>
+<footer>
+  <span><b>Simulated signals</b> — proof-of-concept interface; traces are generated from literature-based patterns, not recorded data.</span>
+  <span class="keys">Keys: 1–4 state · Space play/pause · F freeze · H hide controls</span>
+</footer>
+
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={
+ AF:{label:'Active · Focused',theta:1.0,alpha:1.0,erd:.35,emg:1,
+  rh:'On track — keep going',rd:'Patient moves the hand and attends to it. Assistance can be reduced.',chips:[]},
+ AD:{label:'Active · Distracted',theta:1.75,alpha:.58,erd:.75,emg:.8,
+  rh:'Refocus cue',rd:'Hand still moves, but attention has shifted, so repetitions count for less. Cue the patient back.',chips:['Refocus cue sent','Flag for therapist']},
+ PF:{label:'Passive · Focused',theta:1.05,alpha:.95,erd:.62,emg:0,
+  rh:'Assist + encourage',rd:'Hand is moved for the patient, who is attending. Keep assisting and prompt an own attempt.',chips:['Prompt: try to move']},
+ PD:{label:'Passive · Distracted',theta:1.7,alpha:.6,erd:.88,emg:0,
+  rh:'Re-engage',rd:'Hand is moved for the patient, who has disengaged. Change the task or alert the therapist.',chips:['Therapist alerted','Suggest task change']}
+};
+const ORDER=['AF','AD','PF','PD'],SEG=6,FS=250,WIN=5,N=FS*WIN,CYC=3,MOVE=2,TAU=2*Math.PI;
+/* canvas cannot read light-dark() tokens, so resolve each one to rgb through a probe element */
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);let cc={};
+const css=v=>cc[v]||(probe.style.color=`var(${v})`,cc[v]=getComputedStyle(probe).color);
+let cur='AF',playing=true,frozen=false,t=0,segT=0;
+const P={theta:1,alpha:1,erd:.35,emg:1};let muEnv=1,emgEnv=0;
+const lanes=[{k:'fz',n:'EEG · Fz',s:'frontal θ',g:13,w:1},{k:'c3',n:'EEG · C3',s:'motor μ/β',g:13,w:1},{k:'pz',n:'EEG · Pz',s:'parietal α',g:13,w:1},{k:'emg',n:'EMG',s:'forearm',g:34,w:1.3},{k:'hand',n:'Hand',s:'position',g:0,w:1}];
+const buf={},br={fz:0,c3:0,pz:0};lanes.forEach(l=>buf[l.k]=new Float32Array(N));buf.mov=new Float32Array(N);let wi=0;
+let spare=null;const gs=()=>{if(spare!==null){const v=spare;spare=null;return v}let u,v,s;do{u=Math.random()*2-1;v=Math.random()*2-1;s=u*u+v*v}while(!s||s>=1);const m=Math.sqrt(-2*Math.log(s)/s);spare=v*m;return u*m};
+const movAt=x=>((x%CYC)+CYC)%CYC<MOVE;
+function step(){
+ const dt=1/FS;t+=dt;const st=S[cur],a=dt/.45;
+ P.theta+=(st.theta-P.theta)*a;P.alpha+=(st.alpha-P.alpha)*a;P.erd+=(st.erd-P.erd)*a;P.emg+=(st.emg-P.emg)*(dt/.2);
+ const ph=t%CYC,mov=ph<MOVE,hand=mov?.5-.5*Math.cos(TAU*ph):0,act=P.emg>.3;
+ muEnv+=(((act?movAt(t+.5):movAt(t-.15))?P.erd:1)-muEnv)*(dt/.3);
+ emgEnv+=((mov?1:0)-emgEnv)*(dt/.08);
+ for(const k in br)br[k]=br[k]*.993+gs()*.045;
+ const am=.75+.25*Math.sin(TAU*.17*t);
+ /* three channels: Fz theta, C3 mu/beta, Pz alpha */
+ buf.fz[wi]=.95*P.theta*Math.sin(TAU*6.2*t)*(.8+.2*Math.sin(TAU*.13*t))+.3*Math.sin(TAU*9.8*t+1)+br.fz+.22*gs();
+ buf.c3[wi]=1.15*muEnv*Math.sin(TAU*11*t+.5)*(.85+.15*Math.sin(TAU*.21*t))+.45*muEnv*Math.sin(TAU*21*t)+br.c3+.22*gs();
+ buf.pz[wi]=1.3*P.alpha*Math.sin(TAU*10*t+2)*am+.28*Math.sin(TAU*6*t)+br.pz+.22*gs();
+ /* passive: small stretch-reflex activity (~2% MVC), below the 5% threshold */
+ const irr=cur==='AD'?.7+.3*Math.sin(TAU*.7*t):1,vel=Math.abs(Math.sin(TAU*ph));
+ buf.emg[wi]=gs()*P.emg*emgEnv*.95*irr+gs()*(1-P.emg)*emgEnv*.07*vel+gs()*.03;
+ buf.hand[wi]=hand;buf.mov[wi]=mov?1:0;
+ wi=(wi+1)%N;
+}
+let score=86,attLbl='Focused',modeLbl='Active',key='AF';const hist=[];
+function rms(n){let s=0;for(let i=1;i<=n;i++){const v=buf.emg[(wi-i+N)%N];s+=v*v}return Math.sqrt(s/n)}
+function classify(){
+ const p=Math.max(0,Math.min(1,((P.theta-1)/.75+(1-P.alpha)/.42)/2));
+ score+=(86-62*p-score)*.45;const shown=Math.max(0,Math.min(100,score+gs()*2.2));
+ if(attLbl==='Focused'&&shown<45)attLbl='Distracted';else if(attLbl==='Distracted'&&shown>55)attLbl='Focused';
+ const moving=buf.mov[(wi-1+N)%N]>0,pmvc=Math.min(60,rms(125)*40);
+ if(moving&&emgEnv>.4)modeLbl=pmvc>5?'Active':'Passive';
+ key=(modeLbl==='Active'?'A':'P')+(attLbl==='Focused'?'F':'D');
+ return {shown,pmvc,moving};
+}
+const F=[{n:'θ theta (4–7 Hz)',max:200},{n:'α alpha (8–12 Hz)',max:200},{n:'μ/β (12–30 Hz)',max:200},{n:'EMG (% MVC)',max:60,mk:5}];
+$('feat').innerHTML=F.map((f,i)=>`<div class="f"><span>${f.n}</span><div class="tr"><div class="fl" id="ff${i}"></div><div class="mk" style="left:${(f.mk??100)/f.max*100}%"></div></div><span class="v" id="fv${i}">—</span></div>`).join('');
+function gauge(v,col){
+ const r=92,cx=115,cy=118,ang=Math.PI*(1-v/100),x=cx+r*Math.cos(ang),y=cy-r*Math.sin(ang);
+ $('gauge').innerHTML=`<path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" style="stroke:var(--wash)" stroke-width="18" stroke-linecap="round"/>
+ <path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round"/>
+ <text x="${cx}" y="${cy-14}" text-anchor="middle" font-size="46" font-weight="700" fill="${css('--ink')}" style="font-variant-numeric:tabular-nums">${Math.round(v)}</text>
+ <text x="${cx-r}" y="${cy+20}" text-anchor="middle" font-size="12" fill="${css('--muted')}">0</text><text x="${cx+r}" y="${cy+20}" text-anchor="middle" font-size="12" fill="${css('--muted')}">100</text>`;
+}
+/* five fingers: each a two-joint polyline that curls toward the palm as h goes 0 -> 1 */
+const FING=[{x:62,y:84,a:-100,l1:24,l2:20},{x:77,y:80,a:-93,l1:30,l2:24},{x:92,y:79,a:-87,l1:32,l2:26},{x:107,y:82,a:-80,l1:28,l2:22}];
+function handDraw(h,assist){
+ const c=Math.min(1,h*1.1),D=Math.PI/180;let back='',top='';
+ FING.forEach(f=>{const a1=(f.a)*D,a2=a1+c*170*D,x1=f.x+f.l1*(1-.35*c)*Math.cos(a1),y1=f.y+f.l1*(1-.35*c)*Math.sin(a1),
+  x2=x1+f.l2*Math.cos(a2),y2=y1+f.l2*Math.sin(a2);const p=`<path d="M${f.x} ${f.y} L${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`;
+  if(c>.55)top+=p;else back+=p});
+ const ta=(-150+c*95)*D,tx=58+26*Math.cos(ta),ty=118+26*Math.sin(ta),tb=ta+(20+c*50)*D;
+ top+=`<path d="M60 118 L${tx.toFixed(1)} ${ty.toFixed(1)} L${(tx+20*Math.cos(tb)).toFixed(1)} ${(ty+20*Math.sin(tb)).toFixed(1)}"/>`;
+ $('fing').innerHTML=back;$('fingTop').innerHTML=top;
+ $('orth').setAttribute('opacity',assist?1:0);
+ $('hcap').textContent=assist?'Assisted':h>0.02?'Self-moved':'At rest';$('hcap').style.color=assist?css('--PF'):'';
+}
+function fitCanvas(c){const w=c.offsetWidth,h=c.offsetHeight;c.width=w*2;c.height=h*2;return [w,h]}
+let cvW,cvH,tvW,tvH;function sizes(){[cvW,cvH]=fitCanvas($('cv'));[tvW,tvH]=fitCanvas($('tv'))}
+let hatch=null;
+function getHatch(x){const p=document.createElement('canvas');p.width=p.height=12;const g=p.getContext('2d');g.strokeStyle=css('--muted');g.lineWidth=1.5;
+ g.beginPath();g.moveTo(-2,14);g.lineTo(14,-2);g.moveTo(-2,2);g.lineTo(2,-2);g.moveTo(10,14);g.lineTo(14,10);g.stroke();return x.createPattern(p,'repeat')}
+function drawSig(){
+ const c=$('cv'),x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,cvW,cvH);if(!hatch)hatch=getHatch(x);
+ const L=118,W=cvW-L,TOP=34,mu=css('--muted'),ink=css('--ink'),ln=css('--line'),tw=lanes.reduce((s,l)=>s+l.w,0),H=cvH-TOP;
+ /* movement band: hatched strip on top + dashed start/end lines */
+ x.fillStyle=ink;x.font='600 14px Geist,system-ui';x.fillText('Movement',0,20);
+ for(let i=0;i<N;){if(buf.mov[(wi+i)%N]>0){let j=i;while(j<N&&buf.mov[(wi+j)%N]>0)j++;const xa=L+i/N*W,xb=L+j/N*W;
+   x.fillStyle=hatch;x.fillRect(xa,6,xb-xa,20);x.strokeStyle=mu;x.lineWidth=1;x.strokeRect(xa,6,xb-xa,20);
+   x.setLineDash([5,5]);x.lineWidth=1.2;x.beginPath();
+   if(i>0){x.moveTo(xa,6);x.lineTo(xa,cvH)}if(j<N){x.moveTo(xb,6);x.lineTo(xb,cvH)}x.stroke();x.setLineDash([]);
+   x.font='12px Geist,system-ui';x.fillStyle=mu;if(i>0&&xa+40<cvW)x.fillText('start',xa+5,40);if(j<N)x.fillText('end',xb+5,40);i=j}else i++}
+ let y=TOP;
+ lanes.forEach(l=>{const h=H*l.w/tw,y0=y+h/2;
+  x.strokeStyle=ln;x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(cvW,y);x.stroke();
+  x.fillStyle=ink;x.font='600 14px Geist,system-ui';x.fillText(l.n,0,y0-2);x.fillStyle=mu;x.font='13px Geist,system-ui';x.fillText(l.s,0,y0+15);
+  x.strokeStyle=l.k==='emg'?css('--'+(modeLbl==='Active'?'AF':'PF')):css('--trace');x.lineWidth=1.2;x.beginPath();
+  for(let i=0;i<N;i++){const v=buf[l.k][(wi+i)%N],px=L+i/N*W,py=l.k==='hand'?y0+h*.32-v*h*.62:y0-v*l.g;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+  y+=h});
+}
+function drawTl(){
+ const c=$('tv'),x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,tvW,tvH);
+ const n=120,w=tvW/n;x.fillStyle=css('--wash');x.fillRect(0,0,tvW,tvH-18);
+ hist.slice(-n).forEach((k,i,a)=>{x.fillStyle=css('--'+k);x.fillRect(tvW-(a.length-i)*w,0,w+.6,tvH-18)});
+ x.fillStyle=css('--muted');x.font='12px Geist,system-ui';x.textAlign='left';x.fillText('−60 s',0,tvH-3);x.textAlign='right';x.fillText('now',tvW,tvH-3);x.textAlign='left';
+}
+function ui(o){
+ cc={};hatch=null;
+ const st=S[key],col=css('--'+key);
+ $('slab').textContent=st.label;$('slab').style.color=col;$('state').style.borderColor=col;
+ $('mode').textContent=modeLbl+(modeLbl==='Active'?' (EMG above 5%)':' (EMG below 5%)');$('att').textContent=attLbl+' (score '+Math.round(o.shown)+')';
+ $('by').textContent=o.moving?(modeLbl==='Active'?'Self':'Assisted'):'— (between reps)';
+ gauge(o.shown,col);
+ [P.theta*100,P.alpha*100,muEnv*100].forEach((v,i)=>{const j=v+gs()*3;$('ff'+i).style.width=Math.min(100,j/2)+'%';$('fv'+i).textContent=Math.round(j)+'%'});
+ $('ff3').style.width=Math.min(100,o.pmvc/60*100)+'%';$('fv3').textContent=o.pmvc.toFixed(o.pmvc<10?1:0)+'%';
+ $('rh').textContent=st.rh;$('rh').style.color=col;$('rd').textContent=st.rd;
+ $('chips').innerHTML=st.chips.length?st.chips.map(c=>`<span class="chip lit" style="background:${col}">${c}</span>`).join(''):'<span class="chip">No action needed</span>';
+ $('clock').textContent='t = '+t.toFixed(1)+' s';
+ const si=ORDER.indexOf(cur);$('scn').textContent=(playing?'Step ':'Manual · ')+(si+1)+' / 4 · '+S[cur].label;$('scp').style.width=(playing?segT/SEG*100:0)+'%';
+ $('sc').querySelector('b').textContent=playing?'Scenario playing':'Scenario paused';
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===cur));
+}
+function setState(s,man){cur=s;segT=0;if(man){playing=false;$('play').textContent='Play'}}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.s,true)));
+$('play').addEventListener('click',()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';segT=0});
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='4')setState(ORDER[+e.key-1],true);else if(e.key===' '){e.preventDefault();$('play').click()}else if(e.key==='f'||e.key==='F')frozen=!frozen;else if(e.key==='h'||e.key==='H')$('stage').classList.toggle('hide')});
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+for(let i=0;i<N;i++)step();t=0;
+let last=performance.now(),acc=0,uiT=0,hT=0,o={shown:86,pmvc:0,moving:false};
+function frame(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(!frozen){acc+=dt*FS;while(acc>=1){step();acc--}
+  if(playing){segT+=dt;if(segT>=SEG){cur=ORDER[(ORDER.indexOf(cur)+1)%4];segT=0}}
+  uiT+=dt;hT+=dt;if(uiT>=.25){uiT=0;o=classify();ui(o)}if(hT>=.5){hT=0;hist.push(key);if(hist.length>240)hist.shift()}
+  handDraw(buf.hand[(wi-1+N)%N],o.moving&&modeLbl==='Passive');
+  drawSig();drawTl()}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(t0=>{sizes();last=t0;o=classify();ui(o);requestAnimationFrame(frame)});
+}
+</script>
+</body>
+</html>

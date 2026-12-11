@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand Lab · EEG & EMG task demo</title>
+<style>
+:root{--ink:#18324b;--muted:#64798c;--teal:#087f88;--purple:#9256b4;--line:#dce5ed;--bg:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#173149;color:white;padding:25px max(24px,calc((100vw - 1260px)/2));display:flex;justify-content:space-between;gap:20px;align-items:center}
+h1{font-size:28px;letter-spacing:-.7px;margin:3px 0}header p{margin:0;color:#b8cbd9;font-size:15px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;color:#8dd6d9}.badge{border:1px solid #53697b;border-radius:24px;padding:7px 14px;font-size:13px;white-space:nowrap}
+main{max-width:1310px;margin:24px auto;padding:0 24px 25px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}.choices{display:flex;gap:10px}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:12px 20px;background:white;color:var(--ink);font-weight:600;transition:background .2s,box-shadow .2s}button:hover{box-shadow:0 3px 14px #17314916}button:focus-visible{outline:3px solid #46afb8;outline-offset:3px}button.selected{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.45;cursor:default}.controls{display:flex;gap:8px}.controls button{padding:10px 15px;font-size:14px}
+.board{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #17314906}.boardhead{display:flex;justify-content:space-between;align-items:center;padding:20px 26px 0;gap:14px}.boardhead h2{font-size:19px;margin:0}.boardhead span{font-size:14px;color:var(--muted)}svg{display:block;width:100%;height:auto}.svgtext{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:var(--ink)}.svglab{font-size:17px;font-weight:600}.svgsmall{font-size:14px;fill:var(--muted)}.eegtext{fill:#c85810}.emgtext{fill:var(--purple)}
+.progressrow{border-top:1px solid var(--line);padding:18px 26px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.cyclebox{display:flex;gap:13px;align-items:center}.cycle{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--muted)}.cycle.current{border-color:var(--teal);color:var(--teal);background:#e9f6f5}.cycle.done{background:var(--teal);border-color:var(--teal);color:white}.track{height:6px;background:#e9eff4;border-radius:6px;overflow:hidden;margin-top:9px}.track div{height:100%;background:var(--teal);width:0%}.runlabel{font-size:14px;color:var(--muted)}
+.attention-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 18px}.attention-controls .caption{font-size:14px;color:var(--muted);margin-right:5px}.attention-controls button{font-size:14px;padding:8px 13px}.attention-controls button.chosen{background:#fff1e5;border-color:#d96c1d;color:#9b420d}.notes{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.note{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 20px}.note h3{font-size:15px;margin:0 0 5px}.note p{font-size:14px;color:var(--muted);margin:0}.legend{display:flex;gap:22px;font-size:14px;font-weight:600}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.foot{font-size:12px;color:var(--muted);margin:17px 2px 0}.status{font-size:14px;color:var(--muted)}
+@media(max-width:700px){header{padding:18px 20px}.badge{display:none}h1{font-size:23px}main{padding:0 10px;margin:16px auto}.notes,.progressrow{grid-template-columns:1fr}.boardhead{padding:16px 16px 0}.boardhead span{display:none}.toolbar{gap:12px}.choices button{padding:10px 15px}.legend{gap:12px}.controls{gap:6px}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">NEUROREHABILITATION · GROUP 10</div><h1>Hand movement, made visible.</h1><p>Active and assisted hand practice · three repetitions</p></div><span class="badge">SIMULATED DEMONSTRATION</span></header>
+<main>
+<div class="toolbar"><div class="choices" role="group" aria-label="Select movement mode"><button id="active" aria-pressed="false">Active movement</button><button id="passive" aria-pressed="false">Passive movement</button></div><div class="controls"><button id="pause" disabled>Pause</button><button id="replay" disabled>Replay</button><button id="reset">Reset</button></div></div>
+<div class="attention-controls" role="group" aria-label="Illustrative attention scenario"><span class="caption">Attention scenario · illustrative</span><button id="focus" class="chosen" aria-pressed="true">Focused</button><button id="partial" aria-pressed="false">Partially distracted</button><button id="distracted" aria-pressed="false">Distracted</button></div>
+<section class="board" aria-label="Animated participant and signal transmission">
+<div class="boardhead"><h2 id="sceneTitle">Choose a movement mode to begin</h2><span>Three repetitions · close, open, relax</span></div>
+<svg viewBox="0 0 1240 560" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">Head and forearm with EEG and EMG signals traveling to an interface</title><desc id="diagramDesc">Task-focused animation. Selecting Active or Passive starts three hand closing and opening repetitions. Passive mode shows a clinician supporting and guiding the relaxed hand. The interface card shows a simple illustrative output; the right panel shows regional EEG electrode placement.</desc>
+<defs><filter id="regionGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c4aa"/><stop offset="1" stop-color="#e4ac8e"/></linearGradient><linearGradient id="shirt"><stop stop-color="#678bc5"/><stop offset="1" stop-color="#4269a6"/></linearGradient></defs>
+<!-- Simplified head with a brain cutaway -->
+<rect x="38" y="35" width="877" height="465" rx="20" fill="#f8fafc"/>
+<!-- Neutral circular head, no facial features; torso extends to the bottom of the scene. -->
+<rect x="171" y="199" width="37" height="56" rx="12" fill="url(#skin)"/>
+<path d="M151 235 Q171 227 190 229 Q216 228 230 247 L237 500 H111 L111 268 Q111 243 151 235Z" fill="url(#shirt)"/>
+<circle cx="190" cy="143" r="70" fill="url(#skin)" stroke="#bc8b73" stroke-width="1.3"/>
+<path d="M137 124 Q137 80 184 78 Q229 77 244 118 Q221 143 180 141 Q150 140 137 124Z" fill="#fbe8ec" stroke="#b7839f" stroke-width="1.4"/>
+<ellipse cx="158" cy="114" rx="19" ry="20" fill="#f2bfd2"/><ellipse cx="185" cy="111" rx="16" ry="26" fill="#b8e1df"/><ellipse cx="216" cy="114" rx="23" ry="19" fill="#d6d4ee"/>
+<g filter="url(#regionGlow)" pointer-events="none">
+<ellipse id="brainFrontalHalo" fill="#e45494" cx="158" cy="114" rx="19" ry="20" opacity=".12"/><ellipse id="brainSensorimotorHalo" fill="#2aa87a" cx="185" cy="111" rx="16" ry="26" opacity=".12"/><ellipse id="brainParietalHalo" fill="#8062d6" cx="216" cy="114" rx="23" ry="19" opacity=".12"/>
+</g>
+<path d="M146 115 Q153 97 165 111 Q169 121 157 127 M172 98 Q189 89 184 108 Q175 122 190 130 M198 101 Q217 91 219 107 Q205 119 231 119" fill="none" stroke="#af7f98" stroke-width="2" stroke-linecap="round"/>
+<path d="M129 130 Q124 69 187 60 Q245 59 254 125" fill="none" stroke="#c8d5df" stroke-width="10"/>
+<g fill="#ef7d22" stroke="white" stroke-width="1.5"><circle cx="132" cy="123" r="5"/><circle cx="137" cy="98" r="5"/><circle cx="156" cy="77" r="5"/><circle cx="183" cy="65" r="5"/><circle cx="210" cy="72" r="5"/><circle cx="234" cy="89" r="5"/><circle cx="247" cy="113" r="5"/><circle cx="188" cy="91" r="5"/></g>
+<text x="60" y="54" class="svgtext svglab eegtext">EEG · scalp</text>
+<!-- Table begins in front of the torso, at abdomen height. -->
+<path d="M244 375 H894" fill="none" stroke="#c6a58b" stroke-width="14" stroke-linecap="round"/>
+<path d="M264 385 L258 499 M870 385 L878 499" stroke="#b29178" stroke-width="12"/>
+<path d="M189 274 Q205 323 256 345" stroke="#527bb7" stroke-width="46" fill="none" stroke-linecap="round"/>
+<path id="forearmShape" d="" fill="url(#skin)" stroke="#c49277" stroke-width="1.2"/>
+<path id="muscleContour" d="" fill="none" stroke="#d49a7c" stroke-width="1.2" opacity=".35"/>
+<!-- Forearm EMG: schematic patch only -->
+<rect x="343" y="320" width="38" height="41" rx="9" fill="#fff" stroke="#9256b4" stroke-width="2"/><circle cx="362" cy="340" r="7" fill="#9256b4"/>
+<text x="303" y="267" class="svgtext svglab emgtext">EMG · forearm</text><path d="M358 276 V316" stroke="#9256b4" stroke-width="1.5"/>
+<!-- Clinician support beneath the participant's hand, attached to a visible forearm. -->
+<g id="helper" opacity="0">
+ <path d="M693 352 L634 352 L594 356" fill="none" stroke="#759aaf" stroke-width="37" stroke-linecap="round"/>
+ <path d="M604 344 Q582 341 562 346 L520 354 Q505 356 501 361 Q501 366 513 367 L555 368 Q584 369 604 365Z" fill="#cfa688" stroke="#ab8268" stroke-width="1.2"/>
+ <path d="M524 361 Q548 359 568 359 M540 365 Q560 364 577 363" fill="none" stroke="#b68c71" stroke-width="1.1"/>
+ <text x="587" y="484" class="svgtext svgsmall">Clinician supports and guides</text>
+</g>
+<!-- Palm-up side view with articulated, fixed-length phalanges. -->
+<g id="humanHand">
+ <path id="handShape" d="M467 331 Q481 327 498 328 Q517 329 535 334 L536 345 Q520 354 502 356 Q481 356 467 352Z" fill="url(#skin)" stroke="#b9856b" stroke-width="1.2"/>
+ <g id="articulatedFingers"></g>
+ <path id="handCreases" d="M482 334 Q478 343 484 351 M498 346 Q513 350 527 343" fill="none" stroke="#c28c71" stroke-width="1.1" stroke-linecap="round"/>
+ <g id="articulatedThumb"></g>
+</g>
+<!-- A second connected clinician hand gently guides finger flexion in passive mode. -->
+<g id="guideHand" opacity="0">
+ <path d="M686 246 L635 283 L599 305" fill="none" stroke="#759aaf" stroke-width="30" stroke-linecap="round"/>
+ <path id="guidePalm" d="" fill="#cfa688" stroke="#ab8268" stroke-width="1.1"/>
+ <path id="guideCrease" d="" fill="none" stroke="#b68c71" stroke-width="1.1"/>
+</g>
+<!-- Independent signal wires to the laptop -->
+<path id="eegWire" d="M132 128 C91 180 82 286 86 393 Q86 410 108 410 H719 Q739 408 765 355" fill="none" stroke="#ef7d22" stroke-width="3"/>
+<path id="emgWire" d="M362 348 C384 366 393 396 419 396 H725 Q747 392 777 356" fill="none" stroke="#9256b4" stroke-width="3"/>
+<g id="eegPackets" fill="#ef7d22" stroke="white" stroke-width="2"><circle r="6"/><circle r="6"/><circle r="6"/></g>
+<g id="emgPackets" fill="#9256b4" stroke="white" stroke-width="2"><circle r="6"/><circle r="6"/><circle r="6"/></g>
+<!-- Readable interface card, with no laptop frame or attention-state subheading. -->
+<rect x="690" y="146" width="217" height="215" rx="15" fill="white" stroke="#c8d7e3" stroke-width="2"/>
+<text x="710" y="178" class="svgtext" font-size="21" font-weight="700">Interface</text>
+<text id="laptopMode" x="710" y="202" class="svgtext" font-size="15">Mode: —</text>
+<text id="laptopScore" x="706" y="254" fill="#087f88" font-size="45" font-weight="700">—</text><text x="771" y="252" class="svgtext" font-size="16">/ 100</text>
+<text id="laptopAttention" x="710" y="286" fill="#087f88" font-size="17" font-weight="700">—</text><text id="laptopAttention2" x="710" y="300" fill="#087f88" font-size="1" visibility="hidden"></text>
+<path id="laptopTrend" d="M710 314 H886" fill="none" stroke="#087f88" stroke-width="2"/>
+<text x="710" y="342" class="svgtext" font-size="12" fill="#64798c">Illustrative output</text>
+<!-- Regional EEG placement is the focus of the setup overview. -->
+<g id="placementMap">
+<!-- Head inset -->
+<rect x="935" y="35" width="269" height="465" rx="20" fill="#f7fafc" stroke="#dce5ed"/>
+<text x="955" y="68" class="svgtext svglab">EEG regional placement</text><text x="955" y="92" class="svgtext svgsmall">Eight target sites · top view</text>
+<text x="1070" y="113" text-anchor="middle" class="svgtext" font-size="12" font-weight="650">FRONT · FOREHEAD</text>
+<path d="M1057 131 L1070 117 L1083 131" fill="none" stroke="#9eb4c1" stroke-width="2"/><ellipse cx="1070" cy="232" rx="87" ry="106" fill="#eef3f6" stroke="#9eb4c1" stroke-width="2"/>
+<ellipse cx="1070" cy="173" rx="62" ry="32" fill="#f2bfd2"/><ellipse cx="1070" cy="231" rx="77" ry="33" fill="#b8e1df"/><ellipse cx="1070" cy="291" rx="61" ry="34" fill="#d6d4ee"/>
+<g filter="url(#regionGlow)" pointer-events="none">
+<ellipse id="mapFrontalHalo" fill="#e45494" cx="1070" cy="173" rx="62" ry="32" opacity=".12"/><ellipse id="mapSensorimotorHalo" fill="#2aa87a" cx="1070" cy="231" rx="77" ry="33" opacity=".12"/><ellipse id="mapParietalHalo" fill="#8062d6" cx="1070" cy="291" rx="61" ry="34" opacity=".12"/>
+</g>
+<path d="M1070 133 V330" fill="none" stroke="#667c8c" stroke-width="1.2" stroke-dasharray="3 5" opacity=".65"/>
+<text x="1070" y="346" text-anchor="middle" class="svgtext" font-size="11" font-weight="650">BACK</text>
+<text x="974" y="237" class="svgtext" font-size="12">L</text><text x="1159" y="237" class="svgtext" font-size="12">R</text>
+<g id="siteDots" fill="#ef7d22" stroke="white" stroke-width="1.4"></g><g id="siteLabels" class="svgtext" font-size="13" text-anchor="middle"></g>
+<g class="svgtext">
+<circle cx="958" cy="360" r="6" fill="#f2bfd2"/><text x="973" y="364" font-size="14" font-weight="600">Frontal / frontocentral</text><text x="973" y="382" font-size="13" fill="#64798c">Fz · FCz · theta</text>
+<circle cx="958" cy="402" r="6" fill="#b8e1df"/><text x="973" y="406" font-size="14" font-weight="600">Sensorimotor · mu/beta</text><text x="973" y="424" font-size="13" fill="#64798c">C3 · Cz · C4 · CP3 · CP4</text>
+<circle cx="958" cy="444" r="6" fill="#d6d4ee"/><text x="973" y="448" font-size="14" font-weight="600">Parietal · alpha</text><text x="973" y="466" font-size="13" fill="#64798c">Pz</text>
+<text x="954" y="489" font-size="11" fill="#64798c">Scalp regions shown schematically.</text>
+</g>
+</g>
+<rect x="300" y="442" width="229" height="42" rx="21" fill="#e4f2f2"/><text id="phaseLabel" x="414" y="469" text-anchor="middle" class="svgtext eegtext" font-size="16" font-weight="700">READY</text>
+<text x="40" y="537" class="svgtext svgsmall" id="sceneCaption">Select Active or Passive. Each demonstration ends after three repetitions.</text>
+</svg>
+<div class="progressrow"><div class="cyclebox" aria-label="Repetition progress"><span class="runlabel">Repetitions</span><span class="cycle" id="rep1">1</span><span class="cycle" id="rep2">2</span><span class="cycle" id="rep3">3</span><span class="status" id="repCount">0 / 3 complete</span></div><div><div id="runStatus" class="runlabel" aria-live="polite">Ready when you are.</div><div class="track"><div id="progress"></div></div></div></div>
+</section>
+<div class="notes"><div class="note"><h3>What to watch</h3><p id="modeNote">Watch who moves the hand: the participant in Active mode, or the clinician in Passive mode. The orange EEG electrodes and regional glow show the recording setup. Regional brightness is illustrative, not measured.</p><div class="legend" style="margin-top:12px"><span style="color:#c85810"><i class="dot" style="background:#ef7d22"></i>EEG</span><span style="color:var(--purple)"><i class="dot" style="background:var(--purple)"></i>EMG</span></div></div><div class="note"><h3>Electrode placement</h3><p>Forearm EMG electrodes are shown schematically. Final placement should be personalized to the muscles targeted by the rehabilitation task and verified during calibration blocks.</p></div></div>
+<p class="foot">Concept demonstration only. Moving dots represent signal transmission, not individual neural impulses or measured signal amplitude. The score and suggestions are example interface content, not model predictions. Movement mode does not determine attention. The selected attention scenario controls the example score, state label and regional band-power glow together. More glow means higher illustrative band power, not greater attention. Partially distracted is a demo-only intermediate state; the proposed model is binary. These patterns are not measured or validated.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+const sites={Fz:[1070,159],FCz:[1070,194],C3:[1017,232],Cz:[1070,232],C4:[1123,232],CP3:[1036,271],CP4:[1104,271],Pz:[1070,313]};
+Object.entries(sites).forEach(([name,[x,y]])=>{const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',5);$('siteDots').append(dot);const label=document.createElementNS(ns,'text');label.setAttribute('x',x);label.setAttribute('y',y-11);label.textContent=name;$('siteLabels').append(label)});
+const PERIOD=3.6,REPS=3,LEAD=.7,TOTAL=LEAD+PERIOD*REPS;
+let mode=null,running=false,paused=false,elapsed=0,last=null,completed=0;
+const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+const attentionProfiles={
+ focus:{label:'Focused',short:['Focused',''],score:82,color:'#087f88',levels:{Frontal:.32,Sensorimotor:.36,Parietal:.78}},
+ partial:{label:'Partially distracted',short:['Partially','distracted'],score:55,color:'#aa6412',levels:{Frontal:.55,Sensorimotor:.55,Parietal:.55}},
+ distracted:{label:'Distracted',short:['Distracted',''],score:24,color:'#ba4b39',levels:{Frontal:.84,Sensorimotor:.74,Parietal:.29}}
+};
+let attention='focus';
+function setAttention(next){attention=next;['focus','partial','distracted'].forEach(key=>{$(key).classList.toggle('chosen',key===next);$(key).setAttribute('aria-pressed',String(key===next))});render();}
+
+// Fingers use fixed-length proximal, middle and distal phalanges.
+// MCP, PIP and DIP flexion are applied cumulatively, preserving their joints.
+const fingerSpecs=[
+ {base:[522,335],lengths:[29,20,15],width:10.8,color:'#dfac90',offset:-3},
+ {base:[527,337],lengths:[34,23,17],width:12,color:'#e5b297',offset:-1},
+ {base:[530,339],lengths:[38,25,18],width:12.8,color:'#ebba9e',offset:1},
+ {base:[533,342],lengths:[35,24,18],width:13.8,color:'#f0c2a5',offset:0}
+];
+function articulatedDigit(base,lengths,angles,width,color,nail=true){
+ let [x,y]=base,angle=0,markup='',points=[[x,y]];
+ for(let j=0;j<lengths.length;j++){
+  angle+=angles[j];const rad=angle*Math.PI/180,xx=x+lengths[j]*Math.cos(rad),yy=y+lengths[j]*Math.sin(rad),w=width-j*1.5;
+  markup+=`<path d="M${x} ${y} L${xx} ${yy}" fill="none" stroke="#b7856c" stroke-width="${w+1.5}" stroke-linecap="round"/><path d="M${x} ${y} L${xx} ${yy}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+  if(j>0){const nx=-Math.sin(rad),ny=Math.cos(rad),r=w*.35;
+   markup+=`<path d="M${x+nx*r} ${y+ny*r} Q${x-2*Math.cos(rad)} ${y-2*Math.sin(rad)} ${x-nx*r} ${y-ny*r}" stroke="#b88269" stroke-width="1" fill="none" opacity=".8"/>`;
+  }
+  if(j===lengths.length-1&&nail){const cx=xx-Math.cos(rad)*4,cy=yy-Math.sin(rad)*4;
+   markup+=`<ellipse cx="${cx}" cy="${cy}" rx="4.5" ry="${w*.26}" fill="#f5d7c6" stroke="#cd9f88" stroke-width=".6" transform="rotate(${angle} ${cx} ${cy})"/>`;
+  }
+  x=xx;y=yy;points.push([x,y]);
+ }
+ return {markup,points};
+}
+function pose(c){
+ let markup='';
+ fingerSpecs.forEach((f,i)=>{
+  const mcp=-78*c+f.offset*(1-c),pip=-105*ease(Math.min(1,c*1.12)),dip=-65*ease(c);
+  markup+=articulatedDigit(f.base,f.lengths,[mcp,pip,dip],f.width,f.color).markup;
+ });
+ $('articulatedFingers').innerHTML=markup;
+ // Thumb has two phalanges and opposes across the curled fingers.
+ const thumb=articulatedDigit([497,345],[25,21],[-28-29*c,18+57*c],15,'#edb99a');
+ $('articulatedThumb').innerHTML=thumb.markup;
+ const muscle=mode==='active'?c:0;
+ $('forearmShape').setAttribute('d',`M252 328 C${300} ${319-9*muscle} 365 ${322-10*muscle} 405 328 Q442 332 468 331 L468 352 Q431 363 399 366 Q323 372 268 368 Q246 366 245 349 Q245 337 252 328Z`);
+ $('muscleContour').setAttribute('d',`M277 ${335-3*muscle} Q339 ${326-7*muscle} 410 339`);
+ const x=592-50*c,y=334-32*c;
+ $('guidePalm').setAttribute('d',`M606 297 Q589 301 ${x+13} ${y-7} Q${x-5} ${y-8} ${x-9} ${y-2} Q${x-11} ${y+4} ${x-4} ${y+7} L${x+18} ${y+5} Q${x+28} ${y+9} ${x+35} ${y+6} L611 314Z`);
+ $('guideCrease').setAttribute('d',`M${x+4} ${y-1} Q${x+15} ${y-1} ${x+23} ${y+3}`);
+}
+function packets(id,pathId,seconds,visible){
+ const path=$(pathId),L=path.getTotalLength();
+ [...$(id).children].forEach((p,i)=>{const point=path.getPointAtLength(((seconds/2.6+i/3)%1)*L);p.setAttribute('cx',point.x);p.setAttribute('cy',point.y);p.setAttribute('opacity',visible?1:0)});
+}
+function render(){
+ const taskTime=Math.max(0,elapsed-LEAD)+1e-8,idx=Math.min(2,Math.floor(taskTime/PERIOD)),phase=(taskTime%PERIOD);
+ completed=elapsed>=TOTAL?3:Math.min(3,Math.floor(taskTime/PERIOD));
+ let close=0,label='RELAX';
+ if(elapsed>=LEAD&&elapsed<TOTAL){if(phase<1.25){close=ease(phase/1.25);label='CLOSE'}else if(phase<1.65){close=1;label='HOLD'}else if(phase<2.95){close=1-ease((phase-1.65)/1.3);label='OPEN'}else label='RELAX'}
+ if(!mode)label='READY';else if(elapsed>=TOTAL)label='COMPLETE';else if(paused)label='PAUSED';
+ pose(close);$('phaseLabel').textContent=label;
+ const receiving=mode!==null&&elapsed<TOTAL;
+ packets('eegPackets','eegWire',elapsed,receiving);
+ // Transmission is intentionally subtle and continuous, without muscle on/off labels.
+ packets('emgPackets','emgWire',elapsed,receiving);
+ ['eegPackets','emgPackets'].forEach(id=>[...$(id).children].forEach((p,i)=>{p.setAttribute('r',3.5);p.setAttribute('opacity',receiving&&i<2?.5:0)}));
+ $('eegWire').setAttribute('opacity',.35);$('emgWire').setAttribute('opacity',.35);
+ $('helper').setAttribute('opacity',mode==='passive'?1:0);$('guideHand').setAttribute('opacity',mode==='passive'?1:0);
+ const modeText=mode?mode==='active'?'Active':'Passive':'—';
+ $('laptopMode').textContent='Mode: '+modeText;
+ const profile=attentionProfiles[attention];
+ const exampleScore=mode?profile.score+Math.round(Math.sin(elapsed*.55)):null;
+ $('laptopScore').textContent=exampleScore??'—';$('laptopScore').setAttribute('fill',profile.color);
+ $('laptopAttention').textContent=mode?profile.label:'—';$('laptopAttention2').textContent='';
+ ['laptopAttention','laptopAttention2'].forEach(id=>$(id).setAttribute('fill',profile.color));
+ $('laptopTrend').setAttribute('stroke',profile.color);
+ $('laptopTrend').setAttribute('d',mode?Array.from({length:30},(_,i)=>`${i?'L':'M'}${710+i*6.05} ${314+2*Math.sin(i*.4-elapsed*.2)}`).join(' '):'M710 314 H886');
+ // One preset profile drives the score, text and both regional diagrams.
+ // This illustrates band-specific hypotheses; there is no inference from recordings.
+ const wave=.5+.5*Math.sin(2*Math.PI*.65*elapsed);
+ Object.entries(profile.levels).forEach(([region,level])=>{
+  const opacity=mode?.10+level*(.25+.65*wave):.10;
+  ['brain','map'].forEach(prefix=>$(prefix+region+'Halo').setAttribute('opacity',opacity));
+ });
+ $('repCount').textContent=`${completed} / 3 complete`;
+ for(let n=1;n<=3;n++)$('rep'+n).className='cycle'+(n<=completed?' done':mode&&n===idx+1&&elapsed<TOTAL?' current':'');
+ $('progress').style.width=`${Math.min(100,elapsed/TOTAL*100)}%`;
+ $('runStatus').textContent=!mode?'Ready when you are.':elapsed>=TOTAL?'Three repetitions complete. Replay or choose another mode.':paused?'Paused. Resume to continue.':`Repetition ${idx+1} of 3 · ${label.toLowerCase()}`;
+ $('pause').disabled=!mode||elapsed>=TOTAL;$('pause').textContent=paused?'Resume':'Pause';$('replay').disabled=!mode;
+}
+function start(selected){mode=selected;running=true;paused=false;elapsed=0;last=null;completed=0;
+ ['active','passive'].forEach(m=>{$(m).classList.toggle('selected',m===mode);$(m).setAttribute('aria-pressed',String(m===mode))});
+ $('sceneTitle').textContent=mode==='active'?'Active · voluntary hand movement':'Passive · experimenter-assisted movement';
+ $('sceneCaption').textContent=mode==='active'?'The participant closes and opens the hand voluntarily for three repetitions.':'The clinician supports the relaxed hand and gently guides three close–open repetitions.';
+ $('modeNote').textContent=mode==='active'?'Palm facing up, each finger bends through three visible segments at its knuckle and finger joints. The thumb folds across the fingers. Forearm thickening is illustrative.':'The clinician guides the palm-up hand while the participant stays relaxed. The forearm does not show an active-contraction bulge. The displayed score remains illustrative.';
+ render();}
+function reset(){attention='focus';['focus','partial','distracted'].forEach(key=>{$(key).classList.toggle('chosen',key==='focus');$(key).setAttribute('aria-pressed',String(key==='focus'))});mode=null;running=false;paused=false;elapsed=0;last=null;completed=0;['active','passive'].forEach(m=>{$(m).classList.remove('selected');$(m).setAttribute('aria-pressed','false')});$('sceneTitle').textContent='Choose a movement mode to begin';$('sceneCaption').textContent='Select Active or Passive. Each demonstration ends after three repetitions.';$('modeNote').textContent='Watch who moves the hand: the participant in Active mode, or the clinician in Passive mode. The orange EEG electrodes and regional glow show the recording setup. Regional brightness is illustrative, not measured.';render()}
+function tick(now){if(last!==null&&running&&!paused){elapsed=Math.min(TOTAL,elapsed+Math.min(.1,(now-last)/1000));if(elapsed>=TOTAL)running=false}last=now;render();requestAnimationFrame(tick)}
+ ['focus','partial','distracted'].forEach(key=>$(key).onclick=()=>setAttention(key));
+ $('active').onclick=()=>start('active');$('passive').onclick=()=>start('passive');$('replay').onclick=()=>{if(mode)start(mode)};$('reset').onclick=reset;$('pause').onclick=()=>{paused=!paused;last=null;render()};
+ document.addEventListener('visibilitychange',()=>{last=null});
+ reset();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
